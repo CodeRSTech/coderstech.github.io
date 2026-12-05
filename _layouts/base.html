@@ -37,6 +37,9 @@
   {% if page.gallery_assets %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
   {% endif %}
+    {% if jekyll.environment == 'production' %}
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="2dcc6461-d83e-42d2-a8e7-4b8626c94622"></script>
+    {% endif %}
 </head>
 <body{% if page.resume_page %} class="resume-document{% if page.resume_theme == 'light' %} resume-light-document{% endif %}{% if page.resume_large %} resume-large-document{% endif %}"{% endif %}>
   <a class="skip-link" href="#main-content">Skip to main content</a>
