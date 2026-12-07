@@ -4,7 +4,7 @@
 
 Open `/resume/` to choose standard or ATS wording, a theme, text size, and optional community, hobbies, and language sections. Download PDF generates an A4 document locally in the browser with selectable text and links; no print dialog or server is required. JavaScript must be enabled. The preview also supports the browser's print command.
 
-The PDF fits professional content on the first page when possible by reducing spacing and, if necessary, text size to a 9.5pt minimum. If it still cannot fit, it continues on another page and displays a warning. Selected optional sections begin on a subsequent page. The PDF uses a simpler layout and reading order than the preview; ATS parsers may still interpret documents differently.
+The PDF fits professional content on the first page when possible by reducing spacing and, if necessary, body text size to a 9.5pt minimum. Sidebar URLs may use text as small as 8pt to avoid wrapping; longer URLs wrap instead of shrinking further. If professional content still cannot fit, it continues on another page and displays a warning. Selected optional sections begin on a subsequent page. The PDF uses a simpler layout and reading order than the preview; ATS parsers may still interpret documents differently.
 
 The previous separate variant URLs have been removed. The PDF library and DejaVu fonts are vendored under `assets/vendor/resume/` so GitHub Pages does not need a JavaScript build step. To update those files after changing the pinned dependencies, run `npm ci` followed by `npm run vendor:resume`; their licenses are included alongside the assets.
 

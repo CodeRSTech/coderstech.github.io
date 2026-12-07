@@ -85,7 +85,14 @@
 #resume-preview .resume-page h1 { font-size: calc(1.7rem * var(--resume-scale)); }
 #resume-preview .resume-page [hidden], #resume-preview [hidden] { display: none !important; }
 #resume-preview .resume-page a { overflow-wrap: anywhere; }
-#resume-preview .sidebar-skill-label { white-space: normal; }
+#resume-preview .sidebar-skills-container { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+#resume-preview .sidebar-skill-item {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-ghost);
+  border-radius: 0.3rem;
+  color: var(--text-main);
+}
 #resume-preview .resume-extra-page { grid-template-columns: 1fr; }
 #resume-preview .resume-secondary-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 

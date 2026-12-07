@@ -65,10 +65,7 @@
     add(sidebar, data.name, { name: true });
     add(sidebar, data.subtitle, { bold: true });
     title(sidebar, 'Skills');
-    const skills = data.skills[chosen.format].map(skill =>
-      typeof skill === 'string' ? skill : skill.proficiency == null ? skill.name : `${skill.name} (${skill.proficiency}/10)`
-    );
-    add(sidebar, skills.join(' · '));
+    add(sidebar, data.skills[chosen.format].join(' · '));
     title(sidebar, 'External profiles');
     const he = data.profiles.hackerearth;
     const hr = data.profiles.hackerrank;
@@ -78,7 +75,7 @@
     add(sidebar, hr.skills.filter(skill => skill.stars > 3).map(skill => `${skill.name}: ${skill.stars}/5`).join(' · '));
     title(sidebar, 'Links');
     for (const link of data.links) {
-      add(sidebar, link.label, { link: /^https?:/.test(link.url) ? link.url : absoluteSiteUrl(link.url) });
+      add(sidebar, link.label, { fitUrl: true, link: /^https?:/.test(link.url) ? link.url : absoluteSiteUrl(link.url) });
     }
     title(sidebar, 'Contact');
     add(sidebar, data.contact.email, { link: `mailto:${data.contact.email}` });
@@ -95,10 +92,11 @@
     title(main, 'Projects');
     for (const project of variant.projects) {
       add(main, project.name, { bold: true, gap: true, link: project.public_url });
+      add(main, project.public_url, { link: project.public_url });
       add(main, project.description);
       add(main, `Tech: ${project.tech}`);
       add(main, `Libraries: ${project.libraries}`);
-      add(main, project.source_label, { link: project.source_url });
+      add(main, project.source_url, { link: project.source_url });
       if (project.details) add(main, project.details);
     }
     title(main, 'Education');
@@ -144,9 +142,9 @@
 
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
-    const margin = 30;
-    const columnWidth = 164;
-    const gutter = 18;
+    const margin = 24;
+    const columnWidth = 185;
+    const gutter = 14;
     const mainX = margin + columnWidth + gutter;
     const mainWidth = pageWidth - margin - mainX;
     const palette = palettes[chosen.theme];
@@ -169,9 +167,14 @@
     }
 
     function linesFor(entry, width, size, compact) {
-      const fontSize = entry.name ? size * 1.45 : entry.heading ? size * 1.12 : size;
+      let fontSize = entry.name ? size * 1.45 : entry.heading ? size * 1.12 : size;
       doc.setFont('DejaVu', entry.bold || entry.name || entry.heading ? 'bold' : 'normal');
       doc.setFontSize(fontSize);
+      if (entry.fitUrl) {
+        const textWidth = doc.getTextWidth(entry.text);
+        if (textWidth > width - 0.25) fontSize = Math.max(8, fontSize * (width - 0.25) / textWidth);
+        doc.setFontSize(fontSize);
+      }
       const lines = doc.splitTextToSize(entry.text, width);
       const lineHeight = fontSize * (compact ? 1.17 : 1.28);
       const before = entry.heading ? size * (compact ? 0.6 : 1) : entry.gap ? size * 0.35 : 0;

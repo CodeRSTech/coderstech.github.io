@@ -44,49 +44,33 @@ profiles:
         stars: 3
 skills:
   standard:
-    - name: "Python"
-      proficiency: 8
-    - name: "C++"
-      proficiency: 7
-    - name: "Object Detection"
-      proficiency: 4
-    - name: "PyTorch"
-      proficiency: 4
-    - name: "NumPy"
-      proficiency: 5
-    - name: "Qt"
-      proficiency: 6
-    - name: "Genetic Algorithms"
-      proficiency: 9
-    - name: "Neural Networks"
-      proficiency: 7
-    - name: "DSA"
-      proficiency: 7
-    - name: "Github"
-      proficiency: 7
-    - name: "Git"
-      proficiency: 7
-    - name: "CI/CD"
-      proficiency: 5
-    - name: "Problem Solving"
-      proficiency: 8
-    - name: "Ubuntu"
-      proficiency: 8
-    - name: "Linux"
-      proficiency: 5
-    - name: "Windows"
-      proficiency: 9
-    - name: "Code"
-    - name: "Software"
-    - name: "Software Engineering"
-    - name: "GUI"
-    - name: "SQL"
-    - name: "MySQL"
-    - name: "Machine Learning"
-    - name: "Automation"
-    - name: "pytest"
-    - name: "GUI Development"
-    - name: "Software Development"
+    - "Python"
+    - "C++"
+    - "Object Detection"
+    - "PyTorch"
+    - "NumPy"
+    - "Qt"
+    - "Genetic Algorithms"
+    - "Neural Networks"
+    - "DSA"
+    - "Github"
+    - "Git"
+    - "CI/CD"
+    - "Problem Solving"
+    - "Ubuntu"
+    - "Linux"
+    - "Windows"
+    - "Code"
+    - "Software"
+    - "Software Engineering"
+    - "GUI"
+    - "SQL"
+    - "MySQL"
+    - "Machine Learning"
+    - "Automation"
+    - "pytest"
+    - "GUI Development"
+    - "Software Development"
   ats:
     - "Python"
     - "C++"
