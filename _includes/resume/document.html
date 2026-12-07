@@ -5,12 +5,12 @@
   {% assign resume_content = site.data.resume.standard %}
   {% assign skills_data = site.data.resume.skills.standard %}
 {% endif %}
-<article class="resume-page">
+<article class="resume-page resume-primary-page">
+  <header class="resume-header resume-primary-header">
+    <h1>{{ site.data.resume.name }}</h1>
+    <p class="resume-subtitle">{{ site.data.resume.subtitle }}</p>
+  </header>
   <aside class="resume-sidebar">
-    <header class="resume-header">
-      <h1>{{ site.data.resume.name }}</h1>
-      <p class="resume-subtitle">{{ site.data.resume.subtitle }}</p>
-    </header>
     {% include resume/skills.html data=skills_data %}
     {% include resume/profiles.html %}
     {% include resume/links.html %}

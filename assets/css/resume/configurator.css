@@ -29,6 +29,20 @@
   padding: 0.5rem 0.8rem;
   font: inherit;
 }
+.resume-control-grid input[type="number"] {
+  min-height: 2.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #9aabb7;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+}
+.resume-control-grid input:disabled { opacity: 0.6; }
+.resume-control-grid small { color: #d3dce2; }
+.resume-advanced { margin-top: 1rem; }
+.resume-advanced summary { cursor: pointer; font-weight: 600; }
 .resume-control-grid select { border: 1px solid #9aabb7; background: #fff; color: #17212b; width: 100%; }
 .resume-controls button { border: 0; background: #8af3c4; color: #10251c; font-weight: 700; cursor: pointer; }
 .resume-controls button:disabled { opacity: 0.6; cursor: wait; }
@@ -40,6 +54,42 @@
 #resume-preview { --resume-scale: 1; }
 #resume-preview[data-size="large"] { --resume-scale: 1.12; }
 #resume-preview[data-size="larger"] { --resume-scale: 1.24; }
+@font-face { font-family: ResumeSans; src: url('../../vendor/resume/DejaVuSans.ttf'); font-weight: 400; }
+@font-face { font-family: ResumeSans; src: url('../../vendor/resume/DejaVuSans-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: ResumeSerif; src: url('../../vendor/resume/DejaVuSerif.ttf'); font-weight: 400; }
+@font-face { font-family: ResumeSerif; src: url('../../vendor/resume/DejaVuSerif-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: ResumeMono; src: url('../../vendor/resume/DejaVuSansMono.ttf'); font-weight: 400; }
+@font-face { font-family: ResumeMono; src: url('../../vendor/resume/DejaVuSansMono-Bold.ttf'); font-weight: 700; }
+#resume-preview { --resume-font: ResumeSans, sans-serif; }
+#resume-preview[data-font="serif"] { --resume-font: ResumeSerif, serif; }
+#resume-preview[data-font="mono"] { --resume-font: ResumeMono, monospace; }
+#resume-preview .resume-page, #resume-preview .resume-page code { font-family: var(--resume-font); }
+#resume-preview .resume-primary-header {
+  grid-area: header;
+  margin: 0;
+  padding: 1.25rem 1.25rem 0;
+  background: var(--resume-sidebar-background);
+}
+#resume-preview .resume-primary-page .resume-sidebar { grid-area: sidebar; }
+#resume-preview .resume-primary-page .resume-main { grid-area: main; }
+#resume-preview .resume-primary-page {
+  display: grid;
+  grid-template-columns: minmax(0, var(--resume-sidebar-fraction, 34%)) minmax(0, 1fr);
+  grid-template-areas: "header main" "sidebar main";
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  padding: 0;
+}
+#resume-preview[data-layout="header"] .resume-primary-page { grid-template-areas: "header header" "sidebar main"; }
+#resume-preview[data-layout="single"] .resume-primary-page {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "sidebar" "main";
+  grid-template-rows: auto auto auto;
+}
+#resume-preview .resume-primary-page .resume-sidebar,
+#resume-preview .resume-primary-page .resume-main { gap: var(--resume-section-spacing, 11pt); }
+#resume-preview .resume-page p, #resume-preview .resume-page li,
+#resume-preview .sidebar-skill-item { line-height: var(--resume-line-spacing, 1.3) !important; }
 #resume-preview .resume-page {
   --bg-surface: #121b19; --border-ghost: #46564e; --text-main: #f2f8f3;
   --text-muted: #c4d2c8; --resume-primary-accent: #65eaa1; --accent-cyan: #7be8df;
@@ -73,6 +123,10 @@
 #resume-preview[data-theme="paper"] .resume-project .brand-logo[alt="Blurzy"] { content: url('../../../Blurzy/docs/assets/title-logo-dark.svg'); }
 #resume-preview[data-theme="light"] .resume-project .brand-logo[alt="AI-Pong"],
 #resume-preview[data-theme="paper"] .resume-project .brand-logo[alt="AI-Pong"] { content: url('../../../AI-Pong/docs/logo/title-dark.svg'); }
+#resume-preview[data-tone="light"] .resume-platform .brand-logo[alt="HackerEarth"] { content: url('../../logos/hackerearth-dark.svg'); }
+#resume-preview[data-tone="light"] .resume-platform .brand-logo[alt="HackerRank"] { content: url('../../logos/hackerrank-dark.svg'); }
+#resume-preview[data-tone="light"] .resume-project .brand-logo[alt="Blurzy"] { content: url('../../../Blurzy/docs/assets/title-logo-dark.svg'); }
+#resume-preview[data-tone="light"] .resume-project .brand-logo[alt="AI-Pong"] { content: url('../../../AI-Pong/docs/logo/title-dark.svg'); }
 #resume-preview .resume-page h1, #resume-preview .resume-page h3,
 #resume-preview .resume-page p, #resume-preview .resume-page a,
 #resume-preview .resume-page li, #resume-preview .resume-page code { color: var(--text-main); }
@@ -99,6 +153,11 @@
 @media (max-width: 600px) {
   .resume-controls-heading { align-items: stretch; flex-direction: column; }
   .resume-page { padding: 0.8rem; }
+  #resume-preview .resume-primary-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "sidebar" "main";
+    grid-template-rows: auto auto auto;
+  }
 }
 
 @page { size: A4; margin: 8mm; }
@@ -107,4 +166,11 @@
   #resume-preview .resume-page { min-height: 0 !important; break-after: auto !important; page-break-after: auto !important; }
   #resume-preview .resume-extra-page { min-height: 0 !important; break-before: page !important; page-break-before: always !important; background: var(--bg-surface) !important; }
   #resume-preview .resume-page[hidden] { display: none !important; }
+  #resume-preview .resume-primary-page {
+    grid-template-columns: var(--resume-sidebar-fraction, 34%) minmax(0, 1fr) !important;
+    padding: var(--resume-margin, 8.5mm) !important;
+  }
+  #resume-preview[data-layout="single"] .resume-primary-page { grid-template-columns: minmax(0, 1fr) !important; }
+  #resume-preview .resume-primary-page .resume-sidebar,
+  #resume-preview .resume-primary-page .resume-main { gap: var(--resume-section-spacing, 11pt) !important; }
 }

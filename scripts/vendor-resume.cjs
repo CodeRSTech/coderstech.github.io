@@ -7,6 +7,10 @@ const files = [
   ['node_modules/jspdf/LICENSE', 'assets/vendor/resume/jspdf-LICENSE.txt'],
   ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSans.ttf', 'assets/vendor/resume/DejaVuSans.ttf'],
   ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf', 'assets/vendor/resume/DejaVuSans-Bold.ttf'],
+  ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSerif.ttf', 'assets/vendor/resume/DejaVuSerif.ttf'],
+  ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSerif-Bold.ttf', 'assets/vendor/resume/DejaVuSerif-Bold.ttf'],
+  ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSansMono.ttf', 'assets/vendor/resume/DejaVuSansMono.ttf'],
+  ['node_modules/dejavu-fonts-ttf/ttf/DejaVuSansMono-Bold.ttf', 'assets/vendor/resume/DejaVuSansMono-Bold.ttf'],
   ['node_modules/dejavu-fonts-ttf/LICENSE', 'assets/vendor/resume/dejavu-LICENSE.txt']
 ];
 

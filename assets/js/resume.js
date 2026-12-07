@@ -5,65 +5,168 @@
   const preview = document.getElementById('resume-preview');
   const status = document.getElementById('resume-status');
   const download = document.getElementById('resume-download');
-  const controls = {
-    format: document.getElementById('resume-format'),
-    theme: document.getElementById('resume-theme'),
-    size: document.getElementById('resume-size'),
-    community: document.getElementById('resume-community-option'),
-    hobbies: document.getElementById('resume-hobbies-option'),
-    languages: document.getElementById('resume-languages-option')
+  const ids = {
+    format: 'format', theme: 'theme', size: 'size', layout: 'layout', font: 'font',
+    spacing: 'spacing', margin: 'margin', column: 'column', line: 'line-spacing',
+    section: 'section-spacing', community: 'community-option', hobbies: 'hobbies-option',
+    languages: 'languages-option'
   };
+  const controls = Object.fromEntries(Object.entries(ids).map(([key, id]) => [key, document.getElementById(`resume-${id}`)]));
   const data = JSON.parse(document.getElementById('resume-data').textContent);
-  const palettes = {
-    dark: { background: '#121b19', sidebar: '#192b22', text: '#f2f8f3', accent: '#65eaa1' },
-    light: { background: '#ffffff', sidebar: '#edf6f1', text: '#1a2c28', accent: '#126a58' },
-    navy: { background: '#121d33', sidebar: '#1b2c4b', text: '#f4f7ff', accent: '#90c8ff' },
-    paper: { background: '#fffdf6', sidebar: '#f3ede0', text: '#29251f', accent: '#784b27' }
+  const presets = {
+    compact: { line: 1.15, section: 5 },
+    comfortable: { line: 1.3, section: 11 },
+    spacious: { line: 1.5, section: 18 }
   };
+  // Preview and PDF consume the same palette values.
+  const palettes = {
+    dark:  { background: '#121b19', sidebar: '#192b22', text: '#f2f8f3', muted: '#c4d2c8', accent: '#65eaa1', border: '#46564e', secondary: '#7be8df', light: false },
+    light: { background: '#ffffff', sidebar: '#edf6f1', text: '#1a2c28', muted: '#435b53', accent: '#126a58', border: '#a7bbb0', secondary: '#086c76', light: true },
+    navy:  { background: '#121d33', sidebar: '#1b2c4b', text: '#f4f7ff', muted: '#c9d5e8', accent: '#90c8ff', border: '#596c89', secondary: '#a8e8f3', light: false },
+    paper: { background: '#fffdf6', sidebar: '#f3ede0', text: '#29251f', muted: '#5b5144', accent: '#784b27', border: '#c7bfae', secondary: '#70452b', light: true },
+    slate: { background: '#1b2028', sidebar: '#29323e', text: '#f5f7fa', muted: '#d3dbe6', accent: '#a9d8ff', border: '#8190a1', secondary: '#c2e6ff', light: false },
+    plum:  { background: '#241a29', sidebar: '#38263d', text: '#fdf4ff', muted: '#e4d2e8', accent: '#f2b9f4', border: '#a888ab', secondary: '#ffd1ee', light: false },
+    forest:{ background: '#10251e', sidebar: '#1a382a', text: '#f4fff7', muted: '#cce2d2', accent: '#a8eebc', border: '#71967c', secondary: '#c0f1d0', light: false },
+    sky:   { background: '#f8fcff', sidebar: '#e4f2fc', text: '#152c3e', muted: '#415b6e', accent: '#075883', border: '#8faec0', secondary: '#075c79', light: true },
+    rose:  { background: '#fffafa', sidebar: '#faecec', text: '#3a2428', muted: '#684c50', accent: '#8a3545', border: '#c9a7ab', secondary: '#813b4a', light: true },
+    mono:  { background: '#ffffff', sidebar: '#f0f0f0', text: '#181818', muted: '#444444', accent: '#222222', border: '#888888', secondary: '#333333', light: true }
+  };
+  const families = { sans: 'DejaVuSans', serif: 'DejaVuSerif', mono: 'DejaVuSansMono' };
+  const storageKey = 'resume-settings-v1';
+  const numbers = { margin: [5, 20], column: [50, 75], line: [1.1, 1.8], section: [2, 24] };
+  let storageWarning = '';
+  let message = 'PDF downloads use A4 paper and include selectable text and links.';
+
+  function showStatus() {
+    status.textContent = [message, storageWarning].filter(Boolean).join(' ');
+  }
 
   function settings() {
-    return {
-      format: controls.format.value, theme: controls.theme.value, size: controls.size.value,
-      community: controls.community.checked, hobbies: controls.hobbies.checked,
-      languages: controls.languages.checked
-    };
+    return Object.fromEntries(Object.entries(controls).map(([key, control]) =>
+      [key, control.type === 'checkbox' ? control.checked : numbers[key] ? Number(control.value) : control.value]
+    ));
+  }
+
+  function syncSpacingPreset() {
+    const preset = Object.entries(presets).find(([, values]) =>
+      Number(controls.line.value) === values.line && Number(controls.section.value) === values.section
+    );
+    controls.spacing.value = preset ? preset[0] : 'custom';
+  }
+
+  function validValue(key, value) {
+    const control = controls[key];
+    if (!control) return false;
+    if (control.type === 'checkbox') return typeof value === 'boolean';
+    if (numbers[key]) {
+      const [min, max] = numbers[key];
+      return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max &&
+        Math.abs((value - min) / Number(control.step) - Math.round((value - min) / Number(control.step))) < 0.00001;
+    }
+    return typeof value === 'string' && Array.from(control.options).some(option => option.value === value);
+  }
+
+  function validateNumbers() {
+    const invalid = Object.keys(numbers).find(name =>
+      !controls[name].value || !validValue(name, Number(controls[name].value))
+    );
+    if (!invalid) return true;
+    const field = controls[invalid];
+    const details = field.closest('details');
+    if (details) details.open = true;
+    message = `Enter a valid ${field.labels[0].textContent.trim()} value.`;
+    field.reportValidity();
+    showStatus();
+    return false;
+  }
+
+  function restore() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) return;
+      const values = JSON.parse(saved);
+      if (!values || typeof values !== 'object' || Array.isArray(values)) throw new Error('Invalid saved settings');
+      for (const [key, value] of Object.entries(values)) {
+        if (!validValue(key, value)) continue;
+        if (controls[key].type === 'checkbox') controls[key].checked = value;
+        else controls[key].value = String(value);
+      }
+    } catch (error) {
+      console.warn('Could not restore resume settings:', error);
+      storageWarning = 'Saved settings could not be restored; defaults are in use.';
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(settings()));
+    } catch (error) {
+      console.warn('Could not save resume settings:', error);
+      storageWarning = 'Settings could not be saved in this browser.';
+    }
+    showStatus();
   }
 
   function updatePreview(replaceDocument) {
     const chosen = settings();
-    if (replaceDocument) {
+    if (replaceDocument || preview.dataset.format !== chosen.format) {
       preview.replaceChildren(document.getElementById(`resume-${chosen.format}-template`).content.cloneNode(true));
+      preview.dataset.format = chosen.format;
     }
-    preview.dataset.theme = chosen.theme;
-    preview.dataset.size = chosen.size;
-    for (const section of preview.querySelectorAll('[data-optional]')) {
-      section.hidden = !chosen[section.dataset.optional];
+    const palette = palettes[chosen.theme];
+    Object.assign(preview.dataset, { theme: chosen.theme, size: chosen.size, layout: chosen.layout, font: chosen.font, tone: palette.light ? 'light' : 'dark' });
+    preview.style.setProperty('--resume-line-spacing', chosen.line);
+    preview.style.setProperty('--resume-section-spacing', `${chosen.section}pt`);
+    preview.style.setProperty('--resume-margin', `${chosen.margin}mm`);
+    preview.style.setProperty('--resume-sidebar-width', `${chosen.column}mm`);
+    preview.style.setProperty('--resume-sidebar-fraction', `${chosen.column / (210 - 2 * chosen.margin) * 100}%`);
+    for (const page of preview.querySelectorAll('.resume-page')) {
+      const values = {
+        '--bg-surface': palette.background, '--resume-sidebar-background': palette.sidebar,
+        '--text-main': palette.text, '--text-muted': palette.muted, '--resume-primary-accent': palette.accent,
+        '--border-ghost': palette.border, '--accent-cyan': palette.secondary,
+        '--resume-project-background': palette.background, '--resume-badge-background': palette.sidebar
+      };
+      for (const [name, value] of Object.entries(values)) page.style.setProperty(name, value);
     }
+    for (const section of preview.querySelectorAll('[data-optional]')) section.hidden = !chosen[section.dataset.optional];
     preview.querySelector('[data-optional-page]').hidden = !(chosen.community || chosen.hobbies || chosen.languages);
+    controls.column.disabled = chosen.layout === 'single';
   }
 
-  controls.format.addEventListener('change', () => updatePreview(true));
-  for (const control of Object.values(controls)) {
-    if (control !== controls.format) control.addEventListener('change', () => updatePreview(false));
-    control.disabled = false;
-  }
+  restore();
+  syncSpacingPreset();
+  for (const control of Object.values(controls)) control.disabled = false;
   updatePreview(false);
+  for (const [key, control] of Object.entries(controls)) {
+    control.addEventListener('change', () => {
+      if (!validateNumbers()) return;
+      if (key === 'spacing' && presets[control.value]) {
+        controls.line.value = presets[control.value].line;
+        controls.section.value = presets[control.value].section;
+      } else if (key === 'line' || key === 'section') {
+        syncSpacingPreset();
+      }
+      message = 'PDF downloads use A4 paper and include selectable text and links.';
+      updatePreview(key === 'format');
+      save();
+    });
+  }
 
   function absoluteSiteUrl(url) {
-    const base = new URL(script.dataset.base, window.location.href);
-    return new URL(url.replace(/^\//, ''), base).href;
+    return new URL(url.replace(/^\//, ''), new URL(script.dataset.base, window.location.href)).href;
   }
 
   function content(chosen) {
     const variant = data[chosen.format];
+    const header = [];
     const sidebar = [];
     const main = [];
     const extra = [];
     const add = (list, text, options = {}) => list.push({ text: String(text), ...options });
     const title = (list, text) => add(list, text, { heading: true });
-
-    add(sidebar, data.name, { name: true });
-    add(sidebar, data.subtitle, { bold: true });
+    add(header, data.name, { name: true });
+    add(header, data.subtitle, { bold: true });
     title(sidebar, 'Skills');
     add(sidebar, data.skills[chosen.format].join(' · '));
     title(sidebar, 'External profiles');
@@ -74,13 +177,10 @@
     add(sidebar, `${hr.name}: ${hr.badge}`, { bold: true });
     add(sidebar, hr.skills.filter(skill => skill.stars > 3).map(skill => `${skill.name}: ${skill.stars}/5`).join(' · '));
     title(sidebar, 'Links');
-    for (const link of data.links) {
-      add(sidebar, link.label, { fitUrl: true, link: /^https?:/.test(link.url) ? link.url : absoluteSiteUrl(link.url) });
-    }
+    for (const link of data.links) add(sidebar, link.label, { fitUrl: true, link: /^https?:/.test(link.url) ? link.url : absoluteSiteUrl(link.url) });
     title(sidebar, 'Contact');
     add(sidebar, data.contact.email, { link: `mailto:${data.contact.email}` });
     add(sidebar, data.contact.location);
-
     title(main, 'Profile');
     add(main, variant.intro);
     title(main, 'Experience');
@@ -103,7 +203,6 @@
     add(main, variant.education.course, { bold: true });
     add(main, variant.education.institution);
     add(main, variant.education.result);
-
     if (chosen.community) {
       title(extra, data.community.heading);
       add(extra, data.community.organization, { bold: true });
@@ -118,7 +217,7 @@
       title(extra, 'Language proficiency');
       data.languages.forEach(language => add(extra, `${language.name}: ${language.proficiency}`));
     }
-    return { sidebar, main, extra };
+    return { header, sidebar, main, extra };
   }
 
   async function loadFont(url) {
@@ -126,150 +225,138 @@
     if (!response.ok) throw new Error(`Could not load a PDF font (HTTP ${response.status}).`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     let binary = '';
-    for (let i = 0; i < bytes.length; i += 8192) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    }
+    for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return btoa(binary);
+  }
+  const fontPromises = new Map();
+  function fontsFor(family) {
+    if (!fontPromises.has(family)) {
+      const base = script.dataset.fontBase;
+      const promise = Promise.all([loadFont(`${base}${family}.ttf`), loadFont(`${base}${family}-Bold.ttf`)])
+        .catch(error => { fontPromises.delete(family); throw error; });
+      fontPromises.set(family, promise);
+    }
+    return fontPromises.get(family);
   }
 
   function createPdf(chosen, fonts) {
-    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF library could not be loaded.');
     const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
-    doc.addFileToVFS('DejaVuSans.ttf', fonts[0]);
-    doc.addFileToVFS('DejaVuSans-Bold.ttf', fonts[1]);
-    doc.addFont('DejaVuSans.ttf', 'DejaVu', 'normal');
-    doc.addFont('DejaVuSans-Bold.ttf', 'DejaVu', 'bold');
-
+    const family = families[chosen.font];
+    doc.addFileToVFS(`${family}.ttf`, fonts[0]);
+    doc.addFileToVFS(`${family}-Bold.ttf`, fonts[1]);
+    doc.addFont(`${family}.ttf`, family, 'normal');
+    doc.addFont(`${family}-Bold.ttf`, family, 'bold');
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
-    const margin = 24;
-    const columnWidth = 185;
+    const mm = 72 / 25.4;
+    const margin = chosen.margin * mm;
+    const columnWidth = chosen.column * mm;
     const gutter = 14;
     const mainX = margin + columnWidth + gutter;
     const mainWidth = pageWidth - margin - mainX;
+    const fullWidth = pageWidth - 2 * margin;
     const palette = palettes[chosen.theme];
-    const { sidebar, main, extra } = content(chosen);
-    const pageBottom = pageHeight - margin;
+    const { header, sidebar, main, extra } = content(chosen);
+    const bottom = pageHeight - margin;
+    const size = { regular: 11, large: 12, larger: 13 }[chosen.size];
     let pages = 0;
+    let professionalPages = 1;
 
-    function ensurePage(number, twoColumns) {
+    function ensurePage(number, columns) {
       while (pages < number) {
         if (pages) doc.addPage();
         pages++;
         doc.setFillColor(palette.background);
         doc.rect(0, 0, pageWidth, pageHeight, 'F');
-        if (twoColumns) {
+        if (columns) {
           doc.setFillColor(palette.sidebar);
           doc.rect(0, 0, margin + columnWidth + gutter / 2, pageHeight, 'F');
+          if (chosen.layout === 'header' && pages === 1) {
+            const headerHeight = margin + size * (1.45 + 1) * chosen.line + size * 0.7 + chosen.section / 2;
+            doc.rect(0, 0, pageWidth, headerHeight, 'F');
+          }
         }
       }
       doc.setPage(number);
     }
-
-    function linesFor(entry, width, size, compact) {
-      let fontSize = entry.name ? size * 1.45 : entry.heading ? size * 1.12 : size;
-      doc.setFont('DejaVu', entry.bold || entry.name || entry.heading ? 'bold' : 'normal');
-      doc.setFontSize(fontSize);
-      if (entry.fitUrl) {
-        const textWidth = doc.getTextWidth(entry.text);
-        if (textWidth > width - 0.25) fontSize = Math.max(8, fontSize * (width - 0.25) / textWidth);
-        doc.setFontSize(fontSize);
-      }
-      const lines = doc.splitTextToSize(entry.text, width);
-      const lineHeight = fontSize * (compact ? 1.17 : 1.28);
-      const before = entry.heading ? size * (compact ? 0.6 : 1) : entry.gap ? size * 0.35 : 0;
-      const after = size * (compact ? 0.18 : 0.35);
-      return { lines, fontSize, lineHeight, before, after };
-    }
-
-    function heightOf(entries, width, size, compact) {
-      return entries.reduce((height, entry) => {
-        const layout = linesFor(entry, width, size, compact);
-        return height + layout.before + layout.lines.length * layout.lineHeight + layout.after;
-      }, 0);
-    }
-
-    let fontSize = { regular: 11, large: 12, larger: 13 }[chosen.size];
-    let compact = false;
-    const available = pageBottom - margin;
-    const fits = () => Math.max(heightOf(sidebar, columnWidth, fontSize, compact), heightOf(main, mainWidth, fontSize, compact)) <= available;
-    if (!fits()) compact = true;
-    while (!fits() && fontSize > 9.5) fontSize = Math.max(9.5, fontSize - 0.25);
-    const overflow = !fits();
-
-    function draw(entries, x, width, size, startPage, twoColumns, useCompact) {
+    function draw(entries, x, width, startPage, startY, columns) {
       let page = startPage;
-      let y = margin;
-      ensurePage(page, twoColumns);
-      for (const entry of entries) {
-        const layout = linesFor(entry, width, size, useCompact);
-        y += layout.before;
-        doc.setFont('DejaVu', entry.bold || entry.name || entry.heading ? 'bold' : 'normal');
-        doc.setFontSize(layout.fontSize);
-        doc.setTextColor(entry.heading || entry.name ? palette.accent : palette.text);
-        for (const line of layout.lines) {
-          if (y + layout.lineHeight > pageBottom) {
-            page++;
-            ensurePage(page, twoColumns);
-            y = margin;
-          }
-          doc.text(line, x, y + layout.fontSize);
-          if (entry.link) doc.link(x, y, doc.getTextWidth(line), layout.lineHeight, { url: entry.link });
-          y += layout.lineHeight;
+      let y = startY;
+      ensurePage(page, columns);
+      for (const [index, entry] of entries.entries()) {
+        let fontSize = entry.name ? size * 1.45 : entry.heading ? size * 1.12 : size;
+        const fontWeight = entry.bold || entry.name || entry.heading ? 'bold' : 'normal';
+        doc.setFont(family, fontWeight);
+        doc.setFontSize(fontSize);
+        if (entry.fitUrl) {
+          const textWidth = doc.getTextWidth(entry.text);
+          if (textWidth > width - 0.25) fontSize = Math.max(8, fontSize * (width - 0.25) / textWidth);
+          doc.setFontSize(fontSize);
         }
-        y += layout.after;
+        const lines = doc.splitTextToSize(entry.text, width);
+        const lineHeight = fontSize * chosen.line;
+        const before = entry.heading ? chosen.section : entry.gap ? size * 0.35 : 0;
+        const after = size * 0.35;
+        const next = entries[index + 1];
+        const nextSize = next && (next.name ? size * 1.45 : next.heading ? size * 1.12 : size);
+        const nextLine = next && (entry.heading || entry.gap) ? nextSize * chosen.line + after : 0;
+        if (y + before + lineHeight + nextLine > bottom) { page++; ensurePage(page, columns); y = margin + before; }
+        else y += before;
+        doc.setFont(family, fontWeight);
+        doc.setFontSize(fontSize);
+        doc.setTextColor(entry.heading || entry.name ? palette.accent : palette.text);
+        for (const line of lines) {
+          if (y + lineHeight > bottom) { page++; ensurePage(page, columns); y = margin; }
+          doc.text(line, x, y + fontSize);
+          if (entry.link) doc.link(x, y, doc.getTextWidth(line), lineHeight, { url: entry.link });
+          y += lineHeight;
+        }
+        y += after;
       }
-      return page;
+      return { page, y };
     }
-
-    const sidebarEnd = draw(sidebar, margin, columnWidth, fontSize, 1, true, compact);
-    const mainEnd = draw(main, mainX, mainWidth, fontSize, 1, true, compact);
-    if (extra.length) {
-      const header = [
-        { text: data.name, name: true },
-        { text: 'Additional information' },
-        ...extra
-      ];
-      draw(header, margin, pageWidth - 2 * margin, { regular: 11, large: 12, larger: 13 }[chosen.size], Math.max(sidebarEnd, mainEnd) + 1, false, false);
+    if (chosen.layout === 'single') {
+      const end = draw([...header, ...sidebar, ...main], margin, fullWidth, 1, margin, false);
+      professionalPages = end.page;
+    } else {
+      let sideStart = margin;
+      let mainStart = margin;
+      if (chosen.layout === 'header') {
+        const top = draw(header, margin, fullWidth, 1, margin, true);
+        sideStart = top.y + chosen.section;
+        mainStart = sideStart;
+      }
+      const side = draw(chosen.layout === 'sidebar' ? [...header, ...sidebar] : sidebar, margin, columnWidth, 1, sideStart, true);
+      const body = draw(main, mainX, mainWidth, 1, mainStart, true);
+      professionalPages = Math.max(side.page, body.page);
     }
-    return { doc, overflow, fontSize };
+    if (extra.length) draw([...header, { text: 'Additional information' }, ...extra], margin, fullWidth, professionalPages + 1, margin, false);
+    return { doc, overflow: professionalPages > 1 };
   }
 
-  let fontPromise;
-  if (window.jspdf && window.jspdf.jsPDF) {
-    download.disabled = false;
-    status.textContent = 'PDF downloads use A4 paper and include selectable text and links.';
-  } else {
-    status.textContent = 'The PDF library could not be loaded. Reload the page or use your browser’s print dialog.';
-  }
+  if (window.jspdf && window.jspdf.jsPDF) download.disabled = false;
+  else message = 'The PDF library could not be loaded. Reload the page or use your browser’s print dialog.';
+  showStatus();
   download.addEventListener('click', async () => {
+    if (!validateNumbers()) return;
     download.disabled = true;
-    status.textContent = 'Preparing your PDF…';
+    message = 'Preparing your PDF…';
+    showStatus();
     try {
-      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF library could not be loaded. Check your connection and reload the page.');
-      if (!fontPromise) fontPromise = Promise.all([loadFont(script.dataset.fontRegular), loadFont(script.dataset.fontBold)]);
-      let fonts;
-      try {
-        fonts = await fontPromise;
-      } catch (error) {
-        fontPromise = undefined;
-        throw error;
-      }
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF library could not be loaded.');
       const chosen = settings();
+      const fonts = await fontsFor(families[chosen.font]);
       const result = createPdf(chosen, fonts);
       result.doc.save(`resume-${chosen.format}.pdf`);
-      if (result.overflow) {
-        status.textContent = 'Downloaded. Professional content needed an extra page to keep text readable.';
-      } else {
-        const selectedSize = { regular: 11, large: 12, larger: 13 }[chosen.size];
-        const adjustment = result.fontSize < selectedSize ? ` Professional text was adjusted to ${result.fontSize}pt to fit.` : '';
-        status.textContent = `PDF downloaded.${adjustment} Optional sections, if selected, follow the professional resume.`;
-      }
+      message = result.overflow
+        ? 'Downloaded. Professional content continues on additional pages with your selected settings.'
+        : 'PDF downloaded. Optional sections, if selected, follow the professional resume.';
     } catch (error) {
       console.error('Resume PDF generation failed:', error);
-      status.textContent = `PDF download failed: ${error.message} Please try again or use your browser’s print dialog.`;
+      message = `PDF download failed: ${error.message} Please try again or use your browser’s print dialog.`;
     } finally {
       download.disabled = false;
+      showStatus();
     }
   });
 })();
