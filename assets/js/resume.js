@@ -131,7 +131,7 @@
     }
     for (const section of preview.querySelectorAll('[data-optional]')) section.hidden = !chosen[section.dataset.optional];
     preview.querySelector('[data-optional-page]').hidden = !(chosen.community || chosen.hobbies || chosen.languages);
-    controls.column.disabled = chosen.layout === 'single';
+    controls.column.disabled = chosen.layout === 'single' || chosen.layout === 'single-a';
   }
 
   restore();
@@ -156,6 +156,8 @@
   function absoluteSiteUrl(url) {
     return new URL(url.replace(/^\//, ''), new URL(script.dataset.base, window.location.href)).href;
   }
+
+  const bareUrl = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
   function content(chosen) {
     const variant = data[chosen.format];
@@ -185,13 +187,13 @@
     add(main, variant.intro);
     title(main, 'Experience');
     for (const item of variant.experience) {
-      add(main, [item.title, item.duration || item.level].filter(Boolean).join(' | '), { bold: true, gap: true });
+      add(main, [item.title, item.duration || item.level].filter(Boolean).join(' | '), { bold: true, gap: true, keep: (item.bullets ? item.bullets.length : 1) + 1 });
       if (item.bullets) item.bullets.forEach(bullet => add(main, `• ${bullet}`));
       else add(main, item.description);
     }
     title(main, 'Projects');
     for (const project of variant.projects) {
-      add(main, project.name, { bold: true, gap: true, link: project.public_url });
+      add(main, project.name, { bold: true, gap: true, link: project.public_url, keep: project.details ? 7 : 6 });
       add(main, project.public_url, { link: project.public_url });
       add(main, project.description);
       add(main, `Tech: ${project.tech}`);
@@ -200,7 +202,7 @@
       if (project.details) add(main, project.details);
     }
     title(main, 'Education');
-    add(main, variant.education.course, { bold: true });
+    add(main, variant.education.course, { bold: true, keep: 3 });
     add(main, variant.education.institution);
     add(main, variant.education.result);
     if (chosen.community) {
@@ -216,6 +218,33 @@
     if (chosen.languages) {
       title(extra, 'Language proficiency');
       data.languages.forEach(language => add(extra, `${language.name}: ${language.proficiency}`));
+    }
+    if (chosen.layout === 'single-a') {
+      const compact = [];
+      add(compact, data.subtitle, { bold: true });
+      add(compact, `${data.contact.email} | ${data.contact.location}`, { link: `mailto:${data.contact.email}` });
+      // Visible URLs keep the links usable in plain-text and printed copies; rows of 3 + 2 keep each on one line.
+      const linkParts = data.links.map(link => ({ text: link.label, link: /^https?:/.test(link.url) ? link.url : absoluteSiteUrl(link.url) }));
+      add(compact, '', { parts: linkParts.slice(0, 3) });
+      add(compact, '', { parts: linkParts.slice(3) });
+      const sections = [];
+      let current;
+      for (const entry of main) {
+        if (entry.heading) sections.push(current = []);
+        current.push(entry);
+      }
+      const [profile, experience, projects, education] = sections;
+      const [skills, profiles] = [sidebar.slice(0, 2), sidebar.slice(2, 7)];
+      const compactProjects = [projects[0]];
+      for (const project of variant.projects) {
+        add(compactProjects, project.name, { gap: true, keep: 4, parts: [
+          { text: project.name, bold: true }, { text: bareUrl(project.public_url), link: project.public_url, sep: '  –  ' }, { text: bareUrl(project.source_url), link: project.source_url }
+        ] });
+        add(compactProjects, project.description);
+        add(compactProjects, `Tech: ${project.tech} | Libraries: ${project.libraries}`);
+      }
+      return { header: [header[0], ...compact], sidebar: [], extra,
+        main: [...profile, ...experience, ...compactProjects, ...skills, ...profiles, ...education] };
     }
     return { header, sidebar, main, extra };
   }
@@ -239,7 +268,7 @@
     return fontPromises.get(family);
   }
 
-  function createPdf(chosen, fonts) {
+  function createPdf(chosen, fonts, scale = 1) {
     const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
     const family = families[chosen.font];
     doc.addFileToVFS(`${family}.ttf`, fonts[0]);
@@ -258,7 +287,7 @@
     const palette = palettes[chosen.theme];
     const { header, sidebar, main, extra } = content(chosen);
     const bottom = pageHeight - margin;
-    const size = { regular: 11, large: 12, larger: 13 }[chosen.size];
+    const size = { regular: 11, large: 12, larger: 13 }[chosen.size] * scale;
     let pages = 0;
     let professionalPages = 1;
 
@@ -279,6 +308,38 @@
       }
       doc.setPage(number);
     }
+    function blockHeight(block, width) {
+      return block.reduce((total, entry) => {
+        const fontSize = entry.heading ? size * 1.12 : size;
+        doc.setFont(family, entry.bold || entry.heading ? 'bold' : 'normal');
+        doc.setFontSize(fontSize);
+        const count = entry.parts ? 1 : doc.splitTextToSize(entry.text, width).length;
+        return total + (entry.gap ? size * 0.35 : 0) + count * fontSize * chosen.line + size * 0.35;
+      }, 0);
+    }
+    function drawParts(parts, x, y, fontSize, width) {
+      const pieces = parts.map((part, i) => ({ ...part, sep: part.sep ?? (i ? ' | ' : '') }));
+      const measure = size => pieces.reduce((total, piece) => {
+        doc.setFont(family, piece.bold ? 'bold' : 'normal');
+        doc.setFontSize(size);
+        return total + doc.getTextWidth(piece.sep + piece.text);
+      }, 0);
+      const total = measure(fontSize);
+      const fitted = total > width ? Math.max(8, fontSize * width / total) : fontSize;
+      let cursor = x;
+      for (const piece of pieces) {
+        doc.setFont(family, piece.bold ? 'bold' : 'normal');
+        doc.setFontSize(fitted);
+        doc.setTextColor(palette.text);
+        doc.text(piece.sep, cursor, y + fitted);
+        cursor += doc.getTextWidth(piece.sep);
+        const textWidth = doc.getTextWidth(piece.text);
+        doc.setTextColor(piece.link && !piece.bold ? palette.accent : palette.text);
+        doc.text(piece.text, cursor, y + fitted);
+        if (piece.link) doc.link(cursor, y, textWidth, fitted * chosen.line, { url: piece.link });
+        cursor += textWidth;
+      }
+    }
     function draw(entries, x, width, startPage, startY, columns) {
       let page = startPage;
       let y = startY;
@@ -293,18 +354,27 @@
           if (textWidth > width - 0.25) fontSize = Math.max(8, fontSize * (width - 0.25) / textWidth);
           doc.setFontSize(fontSize);
         }
-        const lines = doc.splitTextToSize(entry.text, width);
+        const lines = entry.parts ? [''] : doc.splitTextToSize(entry.text, width);
         const lineHeight = fontSize * chosen.line;
-        const before = entry.heading ? chosen.section : entry.gap ? size * 0.35 : 0;
+        const before = entry.heading ? chosen.section * scale : entry.gap ? size * 0.35 : 0;
         const after = size * 0.35;
         const next = entries[index + 1];
         const nextSize = next && (next.name ? size * 1.45 : next.heading ? size * 1.12 : size);
-        const nextLine = next && (entry.heading || entry.gap) ? nextSize * chosen.line + after : 0;
-        if (y + before + lineHeight + nextLine > bottom) { page++; ensurePage(page, columns); y = margin + before; }
+        const nextLine = !next || !(entry.heading || entry.gap) ? 0
+          : next.keep ? blockHeight(entries.slice(index + 1, index + 1 + next.keep), width) : nextSize * chosen.line + after;
+        // Keep a block (e.g. one project) on a single page instead of splitting it.
+        const keepHeight = entry.keep ? blockHeight(entries.slice(index, index + entry.keep), width) : 0;
+        if (keepHeight && y > margin + 1 && y + before + keepHeight > bottom) { page++; ensurePage(page, columns); y = margin; }
+        else if (y + before + lineHeight + nextLine > bottom) { page++; ensurePage(page, columns); y = margin + before; }
         else y += before;
         doc.setFont(family, fontWeight);
         doc.setFontSize(fontSize);
         doc.setTextColor(entry.heading || entry.name ? palette.accent : palette.text);
+        if (entry.parts) {
+          drawParts(entry.parts, x, y, fontSize, width);
+          y += lineHeight + after;
+          continue;
+        }
         for (const line of lines) {
           if (y + lineHeight > bottom) { page++; ensurePage(page, columns); y = margin; }
           doc.text(line, x, y + fontSize);
@@ -315,7 +385,7 @@
       }
       return { page, y };
     }
-    if (chosen.layout === 'single') {
+    if (chosen.layout === 'single' || chosen.layout === 'single-a') {
       const end = draw([...header, ...sidebar, ...main], margin, fullWidth, 1, margin, false);
       professionalPages = end.page;
     } else {
@@ -334,6 +404,14 @@
     return { doc, overflow: professionalPages > 1 };
   }
 
+  // Single column - A targets one page: shrink content step by step until it fits.
+  function createFittedPdf(chosen, fonts) {
+    let result = createPdf(chosen, fonts);
+    if (chosen.layout !== 'single-a') return result;
+    for (let scale = 0.96; result.overflow && scale >= 0.8; scale -= 0.04) result = createPdf(chosen, fonts, scale);
+    return result;
+  }
+
   if (window.jspdf && window.jspdf.jsPDF) download.disabled = false;
   else message = 'The PDF library could not be loaded. Reload the page or use your browser’s print dialog.';
   showStatus();
@@ -346,7 +424,7 @@
       if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF library could not be loaded.');
       const chosen = settings();
       const fonts = await fontsFor(families[chosen.font]);
-      const result = createPdf(chosen, fonts);
+      const result = createFittedPdf(chosen, fonts);
       result.doc.save(`resume-${chosen.format}.pdf`);
       message = result.overflow
         ? 'Downloaded. Professional content continues on additional pages with your selected settings.'

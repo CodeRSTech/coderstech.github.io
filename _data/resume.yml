@@ -32,7 +32,7 @@ profiles:
   hackerrank:
     name: "HackerRank"
     logo: "/assets/logos/hackerrank-light.svg"
-    badge: "660+ POINTS"
+    badge: "660+ Points"
     skills:
       - name: "Problem Solving"
         stars: 4
@@ -60,17 +60,13 @@ skills:
     - "Ubuntu"
     - "Linux"
     - "Windows"
-    - "Code"
-    - "Software"
     - "Software Engineering"
-    - "GUI"
     - "SQL"
     - "MySQL"
     - "Machine Learning"
     - "Automation"
     - "pytest"
     - "GUI Development"
-    - "Software Development"
   ats:
     - "Python"
     - "C++"
@@ -88,17 +84,13 @@ skills:
     - "Qt"
     - "Artificial Neural Networks"
     - "Genetic Algorithms"
-    - "Code"
-    - "Software"
     - "Software Engineering"
-    - "GUI"
     - "SQL"
     - "MySQL"
     - "Machine Learning"
     - "Automation"
     - "pytest"
     - "GUI Development"
-    - "Software Development"
 standard:
   intro: "Coder + Learner w/ solo projects & freelance works across s/w + h/w systems. Interested in building practical solutions, problem-solving and exploring AI+ML, Algorithms and, Embedded systems."
   experience:
