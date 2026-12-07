@@ -2,11 +2,11 @@
 
 ## Resume
 
-Open `/resume/` to choose standard or ATS wording, a theme, text size, and optional community, hobbies, and language sections. Download PDF generates an A4 document locally in the browser with selectable text and links; no print dialog or server is required. JavaScript must be enabled. The preview also supports the browser's print command.
+Open `/resume/` to choose standard or ATS wording, one of ten themes, a layout, font, text size, spacing, and optional community, hobbies, and language sections. Page fitting controls allow adjustment of margins, sidebar width, line spacing, and section spacing. A spacing preset loads values that can be adjusted further. Your selections are saved in browser storage when available. Download PDF generates an A4 document locally in the browser with selectable text and links; no print dialog or server is required. JavaScript must be enabled. The preview also supports the browser's print command.
 
-The PDF fits professional content on the first page when possible by reducing spacing and, if necessary, body text size to a 9.5pt minimum. Sidebar URLs may use text as small as 8pt to avoid wrapping; longer URLs wrap instead of shrinking further. If professional content still cannot fit, it continues on another page and displays a warning. Selected optional sections begin on a subsequent page. The PDF uses a simpler layout and reading order than the preview; ATS parsers may still interpret documents differently.
+The PDF preserves the selected body text size, margins, line spacing, and section spacing. Sidebar URLs may use text as small as 8pt to avoid wrapping; longer URLs wrap instead of shrinking further. If professional content does not fit on one page, it continues on another page and displays a warning. Selected optional sections begin on a subsequent page. Responsive preview and browser print can wrap differently from the A4 PDF; ATS parsers may interpret the layouts differently.
 
-The previous separate variant URLs have been removed. The PDF library and DejaVu fonts are vendored under `assets/vendor/resume/` so GitHub Pages does not need a JavaScript build step. To update those files after changing the pinned dependencies, run `npm ci` followed by `npm run vendor:resume`; their licenses are included alongside the assets.
+The previous separate variant URLs have been removed. The PDF library and DejaVu Sans, Serif, and Sans Mono fonts are vendored under `assets/vendor/resume/` so GitHub Pages does not need a JavaScript build step. The PDF generator fetches only the selected font family. To update those files after changing the pinned dependencies, run `npm ci` followed by `npm run vendor:resume`; their licenses are included alongside the assets.
 
 Resume content is maintained in `_data/resume.yml`. Standard and ATS-specific wording is kept in separate keys in that single file; shared contact, links, education, profiles, and community details are edited there once.
 
