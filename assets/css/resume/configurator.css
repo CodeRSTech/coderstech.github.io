@@ -86,6 +86,24 @@
   grid-template-areas: "header" "sidebar" "main";
   grid-template-rows: auto auto auto;
 }
+.resume-compact-line { display: none; margin: 0; }
+#resume-preview[data-layout="single-a"] .resume-compact-line { display: block; }
+#resume-preview[data-layout="single-a"] .resume-primary-page {
+  display: flex; flex-direction: column; gap: var(--resume-section-spacing, 11pt); padding: var(--resume-margin, 8.5mm);
+}
+#resume-preview[data-layout="single-a"] .resume-sidebar,
+#resume-preview[data-layout="single-a"] .resume-main { display: contents; }
+#resume-preview[data-layout="single-a"] .resume-primary-header,
+#resume-preview[data-layout="single-a"] .resume-sidebar,
+#resume-preview[data-layout="single-a"] .resume-main { background: none; padding: 0; border: 0; }
+#resume-preview[data-layout="single-a"] .resume-links,
+#resume-preview[data-layout="single-a"] .resume-contact { display: none; }
+#resume-preview[data-layout="single-a"] [aria-labelledby="resume-profile"] { order: 1; }
+#resume-preview[data-layout="single-a"] [aria-labelledby="resume-experience"] { order: 2; }
+#resume-preview[data-layout="single-a"] [aria-labelledby="resume-projects"] { order: 3; }
+#resume-preview[data-layout="single-a"] .resume-skills { order: 4; }
+#resume-preview[data-layout="single-a"] .resume-profiles { order: 5; }
+#resume-preview[data-layout="single-a"] [aria-labelledby="resume-education"] { order: 6; }
 #resume-preview .resume-primary-page .resume-sidebar,
 #resume-preview .resume-primary-page .resume-main { gap: var(--resume-section-spacing, 11pt); }
 #resume-preview .resume-page p, #resume-preview .resume-page li,
@@ -171,6 +189,7 @@
     padding: var(--resume-margin, 8.5mm) !important;
   }
   #resume-preview[data-layout="single"] .resume-primary-page { grid-template-columns: minmax(0, 1fr) !important; }
+  #resume-preview[data-layout="single-a"] .resume-primary-page { display: flex !important; }
   #resume-preview .resume-primary-page .resume-sidebar,
   #resume-preview .resume-primary-page .resume-main { gap: var(--resume-section-spacing, 11pt) !important; }
 }

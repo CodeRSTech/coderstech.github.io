@@ -24,7 +24,7 @@ stylesheets:
       <select id="resume-theme" disabled><option value="dark">Dark green</option><option value="light">Light teal</option><option value="navy">Navy</option><option value="paper">Paper</option><option value="slate">Slate</option><option value="plum">Plum</option><option value="forest">Forest</option><option value="sky">Sky</option><option value="rose">Rose</option><option value="mono">Monochrome</option></select>
     </label>
     <label>Layout
-      <select id="resume-layout" disabled><option value="sidebar">Sidebar first</option><option value="single">Single column</option><option value="header">Header first</option></select>
+      <select id="resume-layout" disabled><option value="sidebar">Sidebar first</option><option value="single">Single column</option><option value="single-a">Single column - A</option><option value="header">Header first</option></select>
     </label>
     <label>Font
       <select id="resume-font" disabled><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select>

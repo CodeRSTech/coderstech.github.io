@@ -43,7 +43,7 @@ async function main() {
     assert.equal(await page.locator('#resume-community-option').isChecked(), true);
     assert.equal(await page.locator('[data-optional="hobbies"]').isVisible(), false);
     assert.equal(await page.locator('.resume-skills [role="meter"]').count(), 0);
-    assert.ok((await page.locator('.resume-skills').innerText()).includes('Software Development'));
+    assert.ok((await page.locator('.resume-skills').innerText()).includes('GUI Development'));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'mobile page must not overflow horizontally');
     assert.deepEqual(await page.evaluate(() => {
       const ids = [...document.querySelectorAll('[id]')].map(element => element.id);
@@ -206,9 +206,9 @@ async function main() {
       await task.destroy();
     }
 
-    await checkPdf('standard', { present: ['RISHBH SHARMA', 'Software Development', 'Coder + Learner', 'Community Engagement', '2024 – Present', 'Himachal Pradesh'], absent: ['Python (8/10)', 'Photography', 'Language proficiency'] }, {});
+    await checkPdf('standard', { present: ['RISHBH SHARMA', 'GUI Development', 'Coder + Learner', 'Community Engagement', '2024 – Present', 'Himachal Pradesh'], absent: ['Python (8/10)', 'Photography', 'Language proficiency'] }, {});
     await checkPdf('exact-columns', { present: ['Himachal Pradesh'], exactColumns: true }, {});
-    await checkPdf('ats', { present: ['Software Development', 'Software Developer & Competitive Programmer', 'Freelance Software Developer', 'Language proficiency', 'Photography'], absent: ['Community Engagement'] }, {
+    await checkPdf('ats', { present: ['GUI Development', 'Software Developer & Competitive Programmer', 'Freelance Software Developer', 'Language proficiency', 'Photography'], absent: ['Community Engagement'] }, {
       '#resume-format': 'ats', '#resume-theme': 'light', '#resume-size': 'larger',
       '#resume-community-option': false, '#resume-hobbies-option': true, '#resume-languages-option': true
     });
@@ -339,7 +339,7 @@ async function main() {
     assert.ok(printText.includes('RISHBH SHARMA'), 'print output must include the resume');
     assert.ok(!printText.includes('Download PDF'), 'print output must hide controls');
     assert.ok(!printText.includes('Community Engagement'), 'print output must honor optional sections');
-    assert.ok(printText.includes('Software Development'), 'print output must include added skills');
+    assert.ok(printText.includes('GUI Development'), 'print output must include added skills');
     assert.ok(!printText.includes('Python (8/10)'), 'print output must not include self-assigned skill ratings');
     await printTask.destroy();
     await page.emulateMedia({ media: 'screen' });
