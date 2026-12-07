@@ -76,6 +76,17 @@ skills:
       proficiency: 5
     - name: "Windows"
       proficiency: 9
+    - name: "Code"
+    - name: "Software"
+    - name: "Software Engineering"
+    - name: "GUI"
+    - name: "SQL"
+    - name: "MySQL"
+    - name: "Machine Learning"
+    - name: "Automation"
+    - name: "pytest"
+    - name: "GUI Development"
+    - name: "Software Development"
   ats:
     - "Python"
     - "C++"
@@ -93,6 +104,17 @@ skills:
     - "Qt"
     - "Artificial Neural Networks"
     - "Genetic Algorithms"
+    - "Code"
+    - "Software"
+    - "Software Engineering"
+    - "GUI"
+    - "SQL"
+    - "MySQL"
+    - "Machine Learning"
+    - "Automation"
+    - "pytest"
+    - "GUI Development"
+    - "Software Development"
 standard:
   intro: "Coder + Learner w/ solo projects & freelance works across s/w + h/w systems. Interested in building practical solutions, problem-solving and exploring AI+ML, Algorithms and, Embedded systems."
   experience:
