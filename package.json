@@ -1,0 +1,14 @@
+{
+  "name": "coderstech-website",
+  "private": true,
+  "scripts": {
+    "test:resume": "node tests/resume.cjs",
+    "vendor:resume": "node scripts/vendor-resume.cjs"
+  },
+  "devDependencies": {
+    "dejavu-fonts-ttf": "2.37.3",
+    "jspdf": "4.2.1",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "1.65.2"
+  }
+}

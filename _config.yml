@@ -3,3 +3,9 @@ description: Portfolio of Rishbh Sharma, a software engineer focused on embedded
 url: "https://coderstech.github.io"
 baseurl: ""
 lang: "en"
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - scripts
+  - tests
