@@ -6,7 +6,7 @@
     <div class="sidebar-skill-item">
       <div class="sidebar-skill-label">{{ skill.name }}</div>
       {% if skill.proficiency %}
-      <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: {{ skill.proficiency | times: 10 }}%;"></div></div>
+      <div class="skill-progress-bar" role="meter" aria-label="{{ skill.name | escape }} proficiency" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{ skill.proficiency }}"><div class="skill-progress-fill" style="width: {{ skill.proficiency | times: 10 }}%;"></div></div>
       {% endif %}
     </div>
     {% else %}

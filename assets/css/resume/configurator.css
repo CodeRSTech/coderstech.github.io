@@ -1,0 +1,103 @@
+.layout-resume {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.resume-controls {
+  margin: 0 auto 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #46525e;
+  border-radius: 0.75rem;
+  background: #18212b;
+  color: #f5f8fa;
+}
+
+.resume-controls-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.resume-controls h1 { margin: 0; font-size: 1.5rem; }
+.resume-controls p { margin: 0.3rem 0 0; color: #d3dce2; }
+.resume-control-grid { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; align-items: end; }
+.resume-control-grid > label { display: grid; gap: 0.3rem; flex: 1 1 8rem; }
+.resume-control-grid select, .resume-controls button {
+  min-height: 2.8rem;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+}
+.resume-control-grid select { border: 1px solid #9aabb7; background: #fff; color: #17212b; width: 100%; }
+.resume-controls button { border: 0; background: #8af3c4; color: #10251c; font-weight: 700; cursor: pointer; }
+.resume-controls button:disabled { opacity: 0.6; cursor: wait; }
+.resume-control-grid fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; border: 0; padding: 0; margin: 0; }
+.resume-control-grid legend { padding: 0; margin-bottom: 0.4rem; }
+.resume-control-grid fieldset label { white-space: nowrap; }
+.resume-controls #resume-status { min-height: 1.6em; font-size: 0.9rem; }
+
+#resume-preview { --resume-scale: 1; }
+#resume-preview[data-size="large"] { --resume-scale: 1.12; }
+#resume-preview[data-size="larger"] { --resume-scale: 1.24; }
+#resume-preview .resume-page {
+  --bg-surface: #121b19; --border-ghost: #46564e; --text-main: #f2f8f3;
+  --text-muted: #c4d2c8; --resume-primary-accent: #65eaa1; --accent-cyan: #7be8df;
+  --accent-yellow: #ffe083; --resume-sidebar-background: #192b22;
+  --resume-badge-background: #213a34; --resume-project-background: #1c2822;
+  color: var(--text-main);
+}
+#resume-preview[data-theme="light"] .resume-page {
+  --bg-surface: #fff; --border-ghost: #a7bbb0; --text-main: #1a2c28;
+  --text-muted: #435b53; --resume-primary-accent: #126a58; --accent-cyan: #086c76;
+  --accent-yellow: #795300; --resume-sidebar-background: #edf6f1;
+  --resume-badge-background: #e4f3ef; --resume-project-background: #f7faf8;
+}
+#resume-preview[data-theme="navy"] .resume-page {
+  --bg-surface: #121d33; --border-ghost: #596c89; --text-main: #f4f7ff;
+  --text-muted: #c9d5e8; --resume-primary-accent: #90c8ff; --accent-cyan: #a8e8f3;
+  --accent-yellow: #ffe083; --resume-sidebar-background: #1b2c4b;
+  --resume-badge-background: #23395a; --resume-project-background: #1b2a43;
+}
+#resume-preview[data-theme="paper"] .resume-page {
+  --bg-surface: #fffdf6; --border-ghost: #c7bfae; --text-main: #29251f;
+  --text-muted: #5b5144; --resume-primary-accent: #784b27; --accent-cyan: #70452b;
+  --accent-yellow: #795300; --resume-sidebar-background: #f3ede0;
+  --resume-badge-background: #eee5d5; --resume-project-background: #faf6ed;
+}
+#resume-preview[data-theme="light"] .resume-platform .brand-logo[alt="HackerEarth"],
+#resume-preview[data-theme="paper"] .resume-platform .brand-logo[alt="HackerEarth"] { content: url('../../logos/hackerearth-dark.svg'); }
+#resume-preview[data-theme="light"] .resume-platform .brand-logo[alt="HackerRank"],
+#resume-preview[data-theme="paper"] .resume-platform .brand-logo[alt="HackerRank"] { content: url('../../logos/hackerrank-dark.svg'); }
+#resume-preview[data-theme="light"] .resume-project .brand-logo[alt="Blurzy"],
+#resume-preview[data-theme="paper"] .resume-project .brand-logo[alt="Blurzy"] { content: url('../../../Blurzy/docs/assets/title-logo-dark.svg'); }
+#resume-preview[data-theme="light"] .resume-project .brand-logo[alt="AI-Pong"],
+#resume-preview[data-theme="paper"] .resume-project .brand-logo[alt="AI-Pong"] { content: url('../../../AI-Pong/docs/logo/title-dark.svg'); }
+#resume-preview .resume-page h1, #resume-preview .resume-page h3,
+#resume-preview .resume-page p, #resume-preview .resume-page a,
+#resume-preview .resume-page li, #resume-preview .resume-page code { color: var(--text-main); }
+#resume-preview .resume-subtitle, #resume-preview .resume-entry-meta { color: var(--text-muted) !important; }
+#resume-preview .resume-page p, #resume-preview .resume-page li,
+#resume-preview .sidebar-skill-label, #resume-preview .sidebar-skill-item,
+#resume-preview .resume-page code { font-size: calc(0.95rem * var(--resume-scale)) !important; }
+#resume-preview .resume-page h2 { font-size: calc(1.05rem * var(--resume-scale)); }
+#resume-preview .resume-page h3 { font-size: calc(1rem * var(--resume-scale)); }
+#resume-preview .resume-page h1 { font-size: calc(1.7rem * var(--resume-scale)); }
+#resume-preview .resume-page [hidden], #resume-preview [hidden] { display: none !important; }
+#resume-preview .resume-page a { overflow-wrap: anywhere; }
+#resume-preview .sidebar-skill-label { white-space: normal; }
+#resume-preview .resume-extra-page { grid-template-columns: 1fr; }
+#resume-preview .resume-secondary-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+
+@media (max-width: 600px) {
+  .resume-controls-heading { align-items: stretch; flex-direction: column; }
+  .resume-page { padding: 0.8rem; }
+}
+
+@page { size: A4; margin: 8mm; }
+@media print {
+  .resume-controls { display: none !important; }
+  #resume-preview .resume-page { min-height: 0 !important; break-after: auto !important; page-break-after: auto !important; }
+  #resume-preview .resume-extra-page { min-height: 0 !important; break-before: page !important; page-break-before: always !important; background: var(--bg-surface) !important; }
+  #resume-preview .resume-page[hidden] { display: none !important; }
+}
