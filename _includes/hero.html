@@ -1,6 +1,9 @@
 <section class="home-hero-grid" aria-label="Portfolio overview">
   <div class="home-card home-identity">
-    <img class="home-avatar" src="{{ site.data.profiles.hackerearth.avatar | relative_url }}" width="76" height="76" alt="Portrait of Rishbh Sharma" fetchpriority="high">
+    <div class="home-avatar-wrap">
+      <img class="home-avatar" src="{{ site.data.profiles.hackerearth.avatar | relative_url }}" width="76" height="76" alt="Portrait of Rishbh Sharma" fetchpriority="high">
+      <span class="home-wave" aria-hidden="true">👋</span>
+    </div>
     <div class="home-identity-content">
       <p class="home-eyebrow">Software engineering · applied systems</p>
       <h1 class="home-glow-title">{{ site.data.hero.display_name | default: site.data.hero.name }}</h1>
@@ -16,7 +19,13 @@
           <a href="{{ button_url }}"{% if button.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ button.text }}</a>
         {% endfor %}
       </div>
+      <ul class="home-socials" aria-label="Social links">
+        {% for social in site.data.profiles.socials %}
+        <li><a href="{{ social.url }}" aria-label="{{ social.name }}"{% unless social.url contains 'mailto:' %} target="_blank" rel="noopener noreferrer"{% endunless %}>{% include icon.html name=social.icon %}</a></li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
   {% include ext_profiles.html %}
+  <a class="home-scroll-cue" href="#flagship-title">Scroll down <span aria-hidden="true">👇</span></a>
 </section>

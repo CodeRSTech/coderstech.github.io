@@ -1,4 +1,7 @@
 brand: "Rishbh"
+resume_download:
+  title: "Resume"
+  url: "/assets/pdf/resume.pdf"
 links:
   - title: "Main"
     url: "/"

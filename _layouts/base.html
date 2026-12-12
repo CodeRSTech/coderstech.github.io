@@ -14,7 +14,7 @@
   {% else %}
   <meta name="robots" content="index, follow">
   {% endif %}
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="{% if page.homepage %}#fafafa{% else %}#0b0f17{% endif %}">
   <link rel="canonical" href="{{ canonical_url }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page_title | escape }}">
@@ -28,6 +28,22 @@
   <link rel="stylesheet" href="{{ '/assets/css/core/tokens.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/core/base.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/top_navbar.css' | relative_url }}">
+  {% if page.homepage %}
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta name="color-scheme" content="dark light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+  {% endif %}
   {% for sheet in layout.stylesheets %}
   <link rel="stylesheet" href="{{ sheet | relative_url }}">
   {% endfor %}
@@ -41,7 +57,7 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="2dcc6461-d83e-42d2-a8e7-4b8626c94622"></script>
     {% endif %}
 </head>
-<body{% if page.resume_page %} class="resume-document{% if page.resume_theme == 'light' %} resume-light-document{% endif %}{% if page.resume_large %} resume-large-document{% endif %}"{% endif %}>
+<body{% if page.resume_page %} class="resume-document{% if page.resume_theme == 'light' %} resume-light-document{% endif %}{% if page.resume_large %} resume-large-document{% endif %}"{% elsif page.homepage %} class="site-home-page"{% endif %}>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   {% unless page.hide_navbar %}{% include navbar.html %}{% endunless %}
   <main id="main-content">
@@ -62,6 +78,9 @@
     }
   </script>
   {% endunless %}
+  {% if page.homepage %}
+  <script defer src="{{ '/assets/js/home-theme.js' | relative_url }}"></script>
+  {% endif %}
   {% if page.gallery_assets %}
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
   {% endif %}

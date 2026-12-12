@@ -1,17 +1,29 @@
 <nav class="site-nav navbar" aria-label="Primary">
   <div class="nav-inner">
-    <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.data.navigation.brand }}</a>
+    <a class="navbar-brand" href="{{ '/' | relative_url }}">
+      <span class="nav-mark" aria-hidden="true">{{ site.data.navigation.brand | slice: 0 }}</span>
+      <span class="navbar-brand-label">{{ site.data.navigation.brand }}</span>
+    </a>
     <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
+    {% if page.homepage %}
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme" data-theme-toggle>
+      <span class="icon-moon">{% include icon.html name="moon" %}</span><span class="icon-sun">{% include icon.html name="sun" %}</span>
+    </button>
+    {% endif %}
     <div class="nav-menu" id="primary-navigation">
       <ul class="navbar-nav">
         {% for link in site.data.navigation.links %}
         <li class="nav-item">
-          <a class="nav-link{% if link.title == 'Resume' %} nav-resume{% endif %}" href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a class="nav-link" href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
         </li>
         {% endfor %}
       </ul>
     </div>
+    {% assign cv = site.data.navigation.resume_download %}
+    {% if cv %}
+    <a class="nav-cta" href="{{ cv.url | relative_url }}" download><span>{{ cv.title }}</span>{% include icon.html name="cloud-download" %}</a>
+    {% endif %}
   </div>
 </nav>

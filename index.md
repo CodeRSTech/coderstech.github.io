@@ -1,9 +1,11 @@
 ---
-layout: main
+layout: home
 title: Rishbh
 permalink: /
+homepage: true
 stylesheets:
   - /assets/css/pages/home.css
+  - /assets/css/pages/home-ramzi.css
 ---
 {% include hero.html %}
 {% include featured_work.html %}
