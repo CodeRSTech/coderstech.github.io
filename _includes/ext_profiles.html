@@ -1,56 +1,39 @@
-<aside class="home-card home-proof" aria-labelledby="profiles-title" data-profile-switcher>
-  <div class="home-proof-header">
+<section class="home-section" aria-labelledby="profiles-title">
+  <div class="home-section-heading">
     <div>
-      <p class="home-eyebrow">Across the web</p>
-      <h2 id="profiles-title">Profiles &amp; proof</h2>
+      <p class="home-eyebrow">🏆 Verified profiles &amp; proof</p>
+      <h2 id="profiles-title">My profiles</h2>
     </div>
-    <span class="home-proof-count" aria-hidden="true" hidden></span>
   </div>
-
-  <div class="home-verified" aria-label="Choose a profile" hidden>
+  <div class="profile-list">
     {% for platform in site.data.profiles.platforms %}
-    <button class="home-profile-tab" type="button" id="profile-tab-{{ platform.id }}" data-profile-target="profile-panel-{{ platform.id }}" aria-label="{{ platform.name }}">
-      {% if platform.logo %}
-      <img class="logo-on-dark" src="{{ platform.logo | relative_url }}" alt="">
-      {% if platform.logo_on_light %}<img class="logo-on-light" src="{{ platform.logo_on_light | relative_url }}" alt="">{% endif %}
-      {% else %}
-      {% include icon.html name=platform.icon %}<span>{{ platform.name }}</span>
-      {% endif %}
-    </button>
-    {% endfor %}
-  </div>
-
-  <div class="home-profile-panels">
-    {% for platform in site.data.profiles.platforms %}
-    <section class="home-profile-panel" id="profile-panel-{{ platform.id }}" data-profile-panel>
-      <div class="home-profile-heading">
-        <h3>{{ platform.name }}</h3>
-        <span>{{ platform.account }}</span>
+    <a class="profile-card" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+      <div class="profile-media">
+        {% if platform.logo %}
+        <img class="logo-on-dark" src="{{ platform.logo | relative_url }}" alt="{{ platform.name }}">
+        {% if platform.logo_on_light %}<img class="logo-on-light" src="{{ platform.logo_on_light | relative_url }}" alt="{{ platform.name }}">{% endif %}
+        {% else %}
+        {% include icon.html name=platform.icon %}<span>{{ platform.name }}</span>
+        {% endif %}
       </div>
-      {% if platform.id == "hackerearth" %}
-      {% assign top_algorithm = site.data.profiles.hackerearth.tags | first %}
-      <p class="home-proof-lead">{{ top_algorithm.name }}</p>
-      <div class="home-proof-stats">
-        {% for achievement in site.data.profiles.hackerearth.tags offset:1 %}
-        {% assign achievement_parts = achievement.name | split: " " %}
-        <div class="home-proof-stat">
-          <strong>{{ achievement_parts | slice: 0, 2 | join: " " }}</strong>
-          <span>{{ achievement_parts | slice: 2, 10 | join: " " }}</span>
+      <div class="profile-body">
+        <div class="profile-meta">
+          <p class="profile-pill">{{ platform.name }}</p>
+          <p class="profile-account">{{ platform.account }}</p>
         </div>
-        {% endfor %}
+        {% if platform.id == "hackerearth" %}
+        {% assign top_algorithm = site.data.profiles.hackerearth.tags | first %}
+        <h3>{{ top_algorithm.name }}</h3>
+        <p>{% for achievement in site.data.profiles.hackerearth.tags offset:1 %}{{ achievement.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+        {% elsif platform.id == "hackerrank" %}
+        <h3>{{ site.data.profiles.hackerrank.badge }}</h3>
+        <p>{% for skill in site.data.profiles.hackerrank.skills %}{{ skill.name }} {{ skill.stars }}★{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+        {% else %}
+        <h3>{{ site.data.profiles.hackerearth.name }} on {{ platform.name }}</h3>
+        <p>{% if platform.id == "github" %}Source code, experiments and project repositories.{% else %}Professional background and connections.{% endif %}</p>
+        {% endif %}
       </div>
-      {% elsif platform.id == "hackerrank" %}
-      <p class="home-proof-lead">{{ site.data.profiles.hackerrank.badge }}</p>
-      <ul class="home-profile-skills">
-        {% for skill in site.data.profiles.hackerrank.skills %}
-        <li><span>{{ skill.name }}</span><strong aria-label="{{ skill.stars }} out of 5 stars">{{ skill.stars }} / 5 <span aria-hidden="true">★</span></strong></li>
-        {% endfor %}
-      </ul>
-      {% else %}
-      <p class="home-profile-description">{{ site.data.profiles.hackerearth.name }} on {{ platform.name }}.</p>
-      {% endif %}
-      <a class="home-profile-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">Visit {{ platform.name }} profile <span aria-hidden="true">↗</span></a>
-    </section>
+    </a>
     {% endfor %}
   </div>
-</aside>
+</section>

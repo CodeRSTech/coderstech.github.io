@@ -1,4 +1,4 @@
-# coderstech.github.io
+# https://www.rishbhsharma.in
 
 ## Resume
 

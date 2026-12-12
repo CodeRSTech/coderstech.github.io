@@ -152,7 +152,7 @@ async function main() {
       if (expected.firstPage) assert.ok(firstPageText.includes(expected.firstPage), `${name}: professional content did not fit on page one`);
       assert.ok(Math.min(...sizes) >= 8, `${name}: text below minimum size`);
       const sidebarUrls = [
-        ['coderstech.github.io', `http://127.0.0.1:${server.address().port}${base}/`],
+        ['https://www.rishbhsharma.in', `http://127.0.0.1:${server.address().port}${base}/`],
         ['github.com/coderstech', 'https://github.com/coderstech'],
         ['hackerearth.com/@codetechrs', 'https://www.hackerearth.com/@codetechrs'],
         ['linkedin.com/in/rishbh-sharma-49873a24/', 'https://www.linkedin.com/in/rishbh-sharma-49873a24/'],
@@ -186,8 +186,8 @@ async function main() {
         assert.equal(parts.join(''), expected.longLabel, `${name}: wrapped URL text must remain complete`);
       }
       for (const url of [
-        'https://coderstech.github.io/AI-Pong/', 'https://github.com/CodeRSTech/AI-Pong',
-        'https://coderstech.github.io/Blurzy/', 'https://github.com/CodeRSTech/Blurzy'
+        'https://www.rishbhsharma.in/AI-Pong/', 'https://github.com/CodeRSTech/AI-Pong',
+        'https://www.rishbhsharma.in/Blurzy/', 'https://github.com/CodeRSTech/Blurzy'
       ]) {
         const segments = annotations.filter(annotation => annotation.url === url);
         const segmentText = segments.map(annotation => {
