@@ -1,7 +1,6 @@
 /* Homepage layout. Palette lives in core/theme.css. */
 body.site-home-page main {
   position: relative;
-  padding-top: clamp(20px, 4vw, 48px);
 }
 
 .layout-home {
@@ -20,7 +19,8 @@ body.site-home-page main {
   gap: clamp(16px, 3vw, 28px);
   max-width: 900px;
   margin-inline: auto;
-  padding: 88px 0 88px;
+  margin-top: -80px;
+  padding: 168px 0 88px;
 }
 
 .site-home-page .home-hero-grid::before {
@@ -643,7 +643,7 @@ html[data-theme="light"] .site-home-page .logo-on-dark {
 
 @media (max-width: 680px) {
   .site-home-page .home-hero-grid {
-    padding-top: 80px;
+    padding-top: 160px;
   }
 
   .he-badge,
