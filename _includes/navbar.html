@@ -7,11 +7,11 @@
     <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
-    {% if page.homepage %}
+    {% unless page.resume_page %}
     <button class="theme-toggle" type="button" aria-label="Switch colour theme" data-theme-toggle>
       <span class="icon-moon">{% include icon.html name="moon" %}</span><span class="icon-sun">{% include icon.html name="sun" %}</span>
     </button>
-    {% endif %}
+    {% endunless %}
     <div class="nav-menu" id="primary-navigation">
       <ul class="navbar-nav">
         {% for link in site.data.navigation.links %}
