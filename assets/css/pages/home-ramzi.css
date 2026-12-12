@@ -379,12 +379,12 @@ html[data-theme="light"] .site-home-page .logo-on-dark {
 
 .he-badge {
   width: auto;
-  height: 80px;
+  height: 90px;
   transition: transform 0.15s ease;
 }
 
 .hr-badge {
-  height: 80px;
+  height: 90px;
   transition: transform 0.15s ease;
 }
 
