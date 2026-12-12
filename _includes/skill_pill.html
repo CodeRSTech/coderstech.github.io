@@ -1,0 +1,14 @@
+{% assign pill_name = include.name | default: include.skill.name %}
+{% assign style = site.data.skill_style[pill_name] %}
+<li class="skill-pill" style="--skill-color: {{ style.color | default: '#94a3b8' }}">
+  <span class="skill-pill-icon" aria-hidden="true">
+    {% if include.skill.is_img %}
+    <img src="{{ include.skill.icon | relative_url }}" alt="" loading="lazy" decoding="async">
+    {% elsif style.icon %}
+    <span class="skill-mask" style="--skill-icon: url('{{ '/assets/icons/skills/' | append: style.icon | append: '.svg' | relative_url }}')"></span>
+    {% else %}
+    {% include icon.html name=style.symbol %}
+    {% endif %}
+  </span>
+  <span class="skill-pill-label">{{ pill_name }}</span>
+</li>
