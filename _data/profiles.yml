@@ -40,12 +40,20 @@ hackerrank:
   badge: "660+ POINTS"
   skills:
     - name: "Problem Solving"
+      label: "Problem Solving"
+      icon: "/assets/images/hackerrank_badges/problem-solving.svg"
       stars: 4
     - name: "Python"
+      label: "Python"
+      icon: "/assets/images/hackerrank_badges/python.svg"
       stars: 4
     - name: "C++"
+      label: "CPP"
+      icon: "/assets/images/hackerrank_badges/cpp.svg"
       stars: 3
     - name: "30 Days of Code"
+      label: "Days of Code"
+      icon: "/assets/images/hackerrank_badges/30-days-of-code.svg"
       stars: 3
 
 platforms:
@@ -61,16 +69,6 @@ platforms:
     logo: "/assets/logos/hackerrank-light.svg"
     logo_on_light: "/assets/logos/hackerrank-dark.svg"
     account: "RishbhSharma"
-  - id: "github"
-    name: "GitHub"
-    url: "https://github.com/coderstech"
-    icon: "github"
-    account: "coderstech"
-  - id: "linkedin"
-    name: "LinkedIn"
-    url: "https://www.linkedin.com/in/rishbh-sharma-49873a24/"
-    icon: "linkedin"
-    account: "Rishbh Sharma"
 
 socials:
   - name: "LinkedIn"
