@@ -24,7 +24,7 @@ profiles:
     name: "HackerEarth"
     logo: "/assets/logos/hackerearth.svg"
     points: "2,405"
-    solved: "297"
+    solved: "298"
     tags:
       - "Top 1% in Algorithms"
       - "Top 2% in Basic Programming"
