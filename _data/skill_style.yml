@@ -2,10 +2,10 @@
 # icon: file in assets/icons/skills/ (Simple Icons, CC0); symbol: fallback glyph from _includes/icon.html.
 "Python": { icon: python, color: "#3776AB" }
 "C++": { icon: cplusplus, color: "#3b8fd9" }
-"Lua": { icon: lua, color: "#6b6fe8" }
+#"Lua": { icon: lua, color: "#6b6fe8" }
 "C": { icon: c, color: "#A8B9CC" }
-"8085 ASM": { symbol: cpu, color: "#f59e0b" }
-"AutoIt": { icon: autoit, color: "#3b82f6" }
+#"8085 ASM": { symbol: cpu, color: "#f59e0b" }
+#"AutoIt": { icon: autoit, color: "#3b82f6" }
 "OpenCV": { icon: opencv, color: "#7c6cf0" }
 "PyTorch": { icon: pytorch, color: "#EE4C2C" }
 "NumPy": { icon: numpy, color: "#4DABCF" }
