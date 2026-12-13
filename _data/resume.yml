@@ -5,7 +5,7 @@ contact:
   location: "India"
 links:
   - name: "Portfolio"
-    label: "https://www.rishbhsharma.in"
+    label: "rishbhsharma.in"
     url: "/"
   - name: "GitHub"
     label: "github.com/coderstech"
@@ -92,7 +92,7 @@ skills:
     - "pytest"
     - "GUI Development"
 standard:
-  intro: "Coder + Learner w/ solo projects & freelance works across s/w + h/w systems. Interested in building practical solutions, problem-solving and exploring AI+ML, Algorithms and, Embedded systems."
+  intro: "Coder + Learner w/ solo projects & freelance works. Interested in building practical solutions, problem-solving and exploring AI+ML, Algorithms, and Computer Vision."
   experience:
     - title: "1 Year"
       level: "Exploratory"
@@ -186,3 +186,11 @@ languages:
     proficiency: "Read, Write, Speak (fluent)"
   - name: "English"
     proficiency: "Read, Write, Speak (conversational)"
+  - name: "German (Deutsch)"
+    proficiency: "Elementary"
+  - name: "French (Français)"
+    proficiency: "Elementary"
+  - name: "Spanish (Español)"
+    proficiency: "Elementary"
+  - name: "Italian (Italiano)"
+    proficiency: "Elementary"
