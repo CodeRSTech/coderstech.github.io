@@ -4,11 +4,6 @@ software_ai:
       proficiency: 8
     - name: "C++"
       proficiency: 7
-  familiar:
-    - name: "Lua"
-    - name: "C"
-    - name: "8085 ASM"
-    - name: "AutoIt"
   algorithms:
     icons:
       - name: "OpenCV"
