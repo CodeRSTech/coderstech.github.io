@@ -1,83 +1,50 @@
-software_ai:
-  core_languages:
-    - name: "Python"
-      proficiency: 8
-    - name: "C++"
-      proficiency: 7
-  algorithms:
-    icons:
-      - name: "OpenCV"
-        proficiency: 4
-      - name: "PyTorch"
-        proficiency: 4
-      - name: "NumPy"
-        proficiency: 5
-      - name: "PySide6"
-        proficiency: 6
-    tags:
-      - name: "Genetic Algorithms"
-        proficiency: 9
-      - name: "Neural Networks"
-        proficiency: 7
-      - name: "DSA"
-        proficiency: 7
-      - name: "Github"
-        proficiency: 7
-      - name: "Git"
-        proficiency: 7
-      - name: "CI/CD"
-        proficiency: 5
-      - name: "SQL"
-        proficiency: 5
-      - name: "Problem Solving"
-        proficiency: 8
+# Source of truth for the homepage "Tools I build with" section (_includes/skill_mat.html).
+# Only tools used in shipped projects, freelance work or daily workflows belong here.
+# `proof` is an optional one-line context shown as a subtitle and tooltip.
+groups:
+  - title: "Languages & Core"
+    tools:
+      - { name: "Python" }
+      - { name: "C++", proof: "Chess AI work (Polyglot)" }
+      - { name: "SQL" }
+  - title: "AI, Vision & Scientific Python"
+    tools:
+      - { name: "PyTorch", proof: "AI-Pong & vision pipelines" }
+      - { name: "Torchvision", proof: "AI-Pong & Blurzy" }
+      - { name: "Ultralytics", proof: "Blurzy detection" }
+      - { name: "OpenCV", proof: "Blurzy video processing" }
+      - { name: "NumPy", proof: "AI-Pong & Blurzy" }
+      - { name: "SciPy", proof: "Blurzy tracking" }
+      - { name: "Pandas", proof: "Blurzy" }
+  - title: "Desktop & Automation"
+    tools:
+      - { name: "PySide6 (Qt)", proof: "Blurzy desktop UI" }
+      - { name: "Arcade", proof: "AI-Pong rendering" }
+      - { name: "Pygame", proof: "AI-Pong's first version" }
+      - { name: "pytest" }
+      - { name: "PyAutoGUI", proof: "Automated GUI/testing scripts" }
+  - title: "Systems & Version Control"
+    tools:
+      - { name: "Ubuntu / Linux", proof: "Freelance server setup" }
+      - { name: "Git" }
+      - { name: "GitHub" }
+      - { name: "CI/CD" }
+      - { name: "Bash" }
+      - { name: "SSH", proof: "Freelance server setup" }
+  - title: "Hardware & Embedded"
+    tools:
+      - { name: "Raspberry Pi" }
+      - { name: "OBD-II" }
+      - { name: "CHDK", proof: "Night HDR camera scripting" }
 
-hardware_systems:
-  teardowns:
-    link: "/logs"
-    title: "Teardowns & Logs"
-    subtitle: "Automotive, PCB, Power Tools"
-    button_text: "View Gallery"
-  embedded:
-    icons:
-      - name: "Raspberry Pi"
-        proficiency: 7
-      - name: "OBD-II"
-        proficiency: 5
-      - name: "CHDK"
-        proficiency: 7
+focus_areas:
+  - "DSA"
+  - "Neural Networks"
+  - "Genetic Algorithms"
+  - "Problem Solving"
 
-it_infra:
-  operating_systems:
-    - name: "Ubuntu"
-      icon: "/assets/icons/UbuntuCoF.svg"
-      is_img: true
-      proficiency: 8
-    - name: "Linux"
-      icon: "/assets/icons/linux.svg"
-      is_img: true
-      proficiency: 5
-    - name: "Windows"
-      icon: "/assets/icons/windows.svg"
-      is_img: true
-      proficiency: 9
-  operations: # EXCLUDED
-    - title: "802.11 Auditing"
-      description: "Wireless Network Security"
-    - title: "Secure Tunneling"
-      description: "SSH & Cryptographic Routing"
-    - title: "Virtualization"
-      description: "Disaster Recovery Protocol"
-  tags:
-    - name: "grep"
-      proficiency: 6
-    - name: "nano"
-      proficiency: 7
-    - name: "bash"
-      proficiency: 7
-    - name: "gparted"
-      proficiency: 7
-    - name: "apt"
-      proficiency: 8
-    - name: "ssh"
-      proficiency: 7
+teardowns:
+  link: "/logs"
+  title: "Teardowns & Logs"
+  subtitle: "Automotive, PCB, Power Tools"
+  button_text: "View Gallery"

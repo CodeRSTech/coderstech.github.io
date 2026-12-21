@@ -1,0 +1,14 @@
+{% assign style = site.data.skill_style[include.tool.name] %}
+<li class="skill-tool"{% if include.tool.proof %} title="{{ include.tool.proof | escape }}" tabindex="0"{% endif %}>
+  <span class="skill-tool-icon" aria-hidden="true">
+    {% if style.icon %}
+    <span class="skill-mask" style="--skill-icon: url('{{ '/assets/icons/skills/' | append: style.icon | append: '.svg' | relative_url }}')"></span>
+    {% else %}
+    {% include icon.html name=style.symbol %}
+    {% endif %}
+  </span>
+  <span class="skill-tool-text">
+    <span class="skill-tool-name">{{ include.tool.name }}</span>
+    {% if include.tool.proof %}<span class="skill-tool-proof">{{ include.tool.proof }}</span>{% endif %}
+  </span>
+</li>
