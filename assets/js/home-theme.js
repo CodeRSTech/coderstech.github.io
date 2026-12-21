@@ -22,7 +22,7 @@
     });
   });
 
-  const pills = document.querySelectorAll('.skill-pill');
+  const pills = document.querySelectorAll('.skill-tool');
   if (!pills.length || !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

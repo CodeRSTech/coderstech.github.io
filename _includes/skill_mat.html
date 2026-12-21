@@ -6,27 +6,23 @@
     </div>
   </div>
   <div class="skill-groups">
+    {% for group in site.data.matrix.groups %}
     <div class="skill-group">
-      <h3>Software &amp; AI</h3>
-      <ul class="skill-pills">
-        {% for skill in site.data.matrix.software_ai.core_languages %}{% include skill_pill.html skill=skill %}{% endfor %}
-        {% for skill in site.data.matrix.software_ai.algorithms.icons %}{% include skill_pill.html skill=skill %}{% endfor %}
-        {% for skill in site.data.matrix.software_ai.algorithms.tags %}{% include skill_pill.html skill=skill %}{% endfor %}
+      <h3>{{ group.title }}</h3>
+      <ul class="skill-tools">
+        {% for tool in group.tools %}{% include skill_tool.html tool=tool %}{% endfor %}
       </ul>
     </div>
-    <div class="skill-group">
-      <h3>Systems &amp; Infra</h3>
-      <ul class="skill-pills">
-        {% for system in site.data.matrix.it_infra.operating_systems %}{% include skill_pill.html skill=system %}{% endfor %}
-        {% for tool in site.data.matrix.it_infra.tags %}{% include skill_pill.html skill=tool %}{% endfor %}
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h3>Hardware &amp; Embedded</h3>
-      <ul class="skill-pills">
-        {% for device in site.data.matrix.hardware_systems.embedded.icons %}{% include skill_pill.html skill=device %}{% endfor %}
-        {% include skill_pill.html name=site.data.matrix.hardware_systems.teardowns.title %}
-      </ul>
-    </div>
+    {% endfor %}
+    {% assign teardowns = site.data.matrix.teardowns %}
+    <a class="skill-group skill-group-link" href="{{ teardowns.link | relative_url }}">
+      <h3>{{ teardowns.title }}</h3>
+      <p>{{ teardowns.subtitle }}</p>
+      <span class="skill-group-cta">{{ teardowns.button_text }} {% include icon.html name="arrow" %}</span>
+    </a>
   </div>
+  <p class="skill-focus">
+    <span class="skill-focus-label">Focus areas</span>
+    {% for area in site.data.matrix.focus_areas %}<span>{{ area }}</span>{% unless forloop.last %}<span class="skill-focus-sep" aria-hidden="true">·</span>{% endunless %}{% endfor %}
+  </p>
 </section>
