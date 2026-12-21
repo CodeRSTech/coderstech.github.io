@@ -20,7 +20,7 @@
         {% endif %}
       </div>
       <div class="project-copy">
-        <h3>{{ sector.title }}</h3>
+        <h3><a class="project-card-link" href="{{ sector.url | relative_url }}">{{ sector.title }}</a></h3>
         <p>{{ sector.description }}</p>
         <ul class="project-tags">
           {% for tag in sector.tags %}
