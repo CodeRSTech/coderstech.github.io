@@ -31,12 +31,11 @@
 "OBD-II": { symbol: cpu, color: "#e879f9" }
 "CHDK": { symbol: code, color: "#facc15" }
 "Teardowns & Logs": { symbol: tools, color: "#f87171" }
-"Torchvision": { icon: pytorch, color: "#EE4C2C" }
 "Ultralytics": { symbol: cpu, color: "#4f6bff" }
-"SciPy": { symbol: code, color: "#8CAAE6" }
-"Pandas": { symbol: projects, color: "#E70488" }
-"Arcade": { symbol: code, color: "#22c55e" }
+"SciPy": { icon: scipy, color: "#8CAAE6" }
+"Pandas": { icon: pandas, color: "#E70488" }
+"Arcade": { icon: arcade, color: "#22c55e" }
 "Pygame": { symbol: code, color: "#4CAF50" }
 "pytest": { symbol: tools, color: "#0A9EDC" }
-"PyAutoGUI": { symbol: terminal, color: "#f59e0b" }
+"SSH": { icon: ssh, color: "#2dd4bf" }
 "Ubuntu / Linux": { color: "#E95420" }

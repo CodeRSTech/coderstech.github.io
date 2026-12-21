@@ -7,7 +7,6 @@ groups:
   - title: "AI, Vision & Scientific Python"
     tools:
       - { name: "PyTorch" }
-      - { name: "Torchvision" }
       - { name: "Ultralytics" }
       - { name: "OpenCV" }
       - { name: "NumPy" }
@@ -19,7 +18,6 @@ groups:
       - { name: "Arcade" }
       - { name: "Pygame" }
       - { name: "pytest" }
-      - { name: "PyAutoGUI" }
   - title: "Systems & Version Control"
     tools:
       - { name: "Ubuntu / Linux", icon: "/assets/icons/UbuntuCoF.svg", is_img: true }
