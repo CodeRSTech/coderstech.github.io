@@ -9,20 +9,10 @@
     {% for group in site.data.matrix.groups %}
     <div class="skill-group">
       <h3>{{ group.title }}</h3>
-      <ul class="skill-tools">
-        {% for tool in group.tools %}{% include skill_tool.html tool=tool %}{% endfor %}
+      <ul class="skill-pills">
+        {% for tool in group.tools %}{% include skill_pill.html skill=tool %}{% endfor %}
       </ul>
     </div>
     {% endfor %}
-    {% assign teardowns = site.data.matrix.teardowns %}
-    <a class="skill-group skill-group-link" href="{{ teardowns.link | relative_url }}">
-      <h3>{{ teardowns.title }}</h3>
-      <p>{{ teardowns.subtitle }}</p>
-      <span class="skill-group-cta">{{ teardowns.button_text }} {% include icon.html name="arrow" %}</span>
-    </a>
   </div>
-  <p class="skill-focus">
-    <span class="skill-focus-label">Focus areas</span>
-    {% for area in site.data.matrix.focus_areas %}<span>{{ area }}</span>{% unless forloop.last %}<span class="skill-focus-sep" aria-hidden="true">·</span>{% endunless %}{% endfor %}
-  </p>
 </section>

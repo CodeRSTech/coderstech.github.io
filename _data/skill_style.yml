@@ -1,26 +1,42 @@
-# Icons for homepage tools, keyed by tool name in matrix.yml.
+# Presentation for homepage skill pills, keyed by skill name in matrix.yml.
 # icon: file in assets/icons/skills/ (Simple Icons, CC0); symbol: fallback glyph from _includes/icon.html.
-"Python": { icon: python }
-"C++": { icon: cplusplus }
-"SQL": { icon: sqlite }
-"PyTorch": { icon: pytorch }
-"Torchvision": { icon: pytorch }
-"Ultralytics": { symbol: cpu }
-"OpenCV": { icon: opencv }
-"NumPy": { icon: numpy }
-"SciPy": { symbol: code }
-"Pandas": { symbol: code }
-"PySide6 (Qt)": { icon: qt }
-"Arcade": { symbol: code }
-"Pygame": { symbol: code }
-"pytest": { symbol: tools }
-"PyAutoGUI": { symbol: terminal }
-"Ubuntu / Linux": { symbol: terminal }
-"Git": { icon: git }
-"GitHub": { icon: github }
-"CI/CD": { icon: githubactions }
-"Bash": { icon: gnubash }
-"SSH": { symbol: terminal }
-"Raspberry Pi": { icon: raspberrypi }
-"OBD-II": { symbol: cpu }
-"CHDK": { symbol: code }
+"Python": { icon: python, color: "#3776AB" }
+"C++": { icon: cplusplus, color: "#3b8fd9" }
+#"Lua": { icon: lua, color: "#6b6fe8" }
+"C": { icon: c, color: "#A8B9CC" }
+#"8085 ASM": { symbol: cpu, color: "#f59e0b" }
+#"AutoIt": { icon: autoit, color: "#3b82f6" }
+"OpenCV": { icon: opencv, color: "#7c6cf0" }
+"PyTorch": { icon: pytorch, color: "#EE4C2C" }
+"NumPy": { icon: numpy, color: "#4DABCF" }
+"PySide6 (Qt)": { icon: qt, color: "#41CD52" }
+"Genetic Algorithms": { symbol: code, color: "#22c55e" }
+"Neural Networks": { symbol: cpu, color: "#a78bfa" }
+"DSA": { symbol: projects, color: "#f472b6" }
+"GitHub": { icon: github, color: "var(--color-text)" }
+"Git": { icon: git, color: "#F05032" }
+"CI/CD": { icon: githubactions, color: "#2088FF" }
+"SQL": { icon: sqlite, color: "#0F80CC" }
+"Problem Solving": { symbol: skills, color: "#fbbf24" }
+"Ubuntu": { color: "#E95420" }
+"Linux": { color: "#FCC624" }
+"Windows": { color: "#0078D4" }
+"grep": { symbol: terminal, color: "#94a3b8" }
+"nano": { symbol: terminal, color: "#38bdf8" }
+"Bash": { icon: gnubash, color: "#4EAA25" }
+"gparted": { symbol: tools, color: "#fb923c" }
+"apt": { icon: debian, color: "#D70A53" }
+"SSH": { symbol: terminal, color: "#2dd4bf" }
+"Raspberry Pi": { icon: raspberrypi, color: "#C51A4A" }
+"OBD-II": { symbol: cpu, color: "#e879f9" }
+"CHDK": { symbol: code, color: "#facc15" }
+"Teardowns & Logs": { symbol: tools, color: "#f87171" }
+"Torchvision": { icon: pytorch, color: "#EE4C2C" }
+"Ultralytics": { symbol: cpu, color: "#4f6bff" }
+"SciPy": { symbol: code, color: "#8CAAE6" }
+"Pandas": { symbol: projects, color: "#E70488" }
+"Arcade": { symbol: code, color: "#22c55e" }
+"Pygame": { symbol: code, color: "#4CAF50" }
+"pytest": { symbol: tools, color: "#0A9EDC" }
+"PyAutoGUI": { symbol: terminal, color: "#f59e0b" }
+"Ubuntu / Linux": { color: "#E95420" }

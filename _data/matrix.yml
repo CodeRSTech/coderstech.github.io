@@ -1,50 +1,35 @@
-# Source of truth for the homepage "Tools I build with" section (_includes/skill_mat.html).
-# Only tools used in shipped projects, freelance work or daily workflows belong here.
-# `proof` is an optional one-line context shown as a subtitle and tooltip.
 groups:
   - title: "Languages & Core"
     tools:
       - { name: "Python" }
-      - { name: "C++", proof: "Chess AI work (Polyglot)" }
+      - { name: "C++" }
       - { name: "SQL" }
   - title: "AI, Vision & Scientific Python"
     tools:
-      - { name: "PyTorch", proof: "AI-Pong & vision pipelines" }
-      - { name: "Torchvision", proof: "AI-Pong & Blurzy" }
-      - { name: "Ultralytics", proof: "Blurzy detection" }
-      - { name: "OpenCV", proof: "Blurzy video processing" }
-      - { name: "NumPy", proof: "AI-Pong & Blurzy" }
-      - { name: "SciPy", proof: "Blurzy tracking" }
-      - { name: "Pandas", proof: "Blurzy" }
+      - { name: "PyTorch" }
+      - { name: "Torchvision" }
+      - { name: "Ultralytics" }
+      - { name: "OpenCV" }
+      - { name: "NumPy" }
+      - { name: "SciPy" }
+      - { name: "Pandas" }
   - title: "Desktop & Automation"
     tools:
-      - { name: "PySide6 (Qt)", proof: "Blurzy desktop UI" }
-      - { name: "Arcade", proof: "AI-Pong rendering" }
-      - { name: "Pygame", proof: "AI-Pong's first version" }
+      - { name: "PySide6 (Qt)" }
+      - { name: "Arcade" }
+      - { name: "Pygame" }
       - { name: "pytest" }
-      - { name: "PyAutoGUI", proof: "Automated GUI/testing scripts" }
+      - { name: "PyAutoGUI" }
   - title: "Systems & Version Control"
     tools:
-      - { name: "Ubuntu / Linux", proof: "Freelance server setup" }
+      - { name: "Ubuntu / Linux", icon: "/assets/icons/UbuntuCoF.svg", is_img: true }
       - { name: "Git" }
       - { name: "GitHub" }
       - { name: "CI/CD" }
       - { name: "Bash" }
-      - { name: "SSH", proof: "Freelance server setup" }
+      - { name: "SSH" }
   - title: "Hardware & Embedded"
     tools:
       - { name: "Raspberry Pi" }
       - { name: "OBD-II" }
-      - { name: "CHDK", proof: "Night HDR camera scripting" }
-
-focus_areas:
-  - "DSA"
-  - "Neural Networks"
-  - "Genetic Algorithms"
-  - "Problem Solving"
-
-teardowns:
-  link: "/logs"
-  title: "Teardowns & Logs"
-  subtitle: "Automotive, PCB, Power Tools"
-  button_text: "View Gallery"
+      - { name: "CHDK" }
