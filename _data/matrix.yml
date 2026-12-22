@@ -4,30 +4,30 @@ groups:
       - { name: "Python" }
       - { name: "C++" }
       - { name: "SQL" }
-  - title: "AI, Vision & Scientific Python"
+  - title: "AI & Vision"
     tools:
       - { name: "PyTorch" }
-      - { name: "Ultralytics" }
+      - { name: "Ultralytics", icon: "/assets/icons/skills/Ultralytics.svg", is_img: true }
       - { name: "OpenCV" }
+      - { name: "GitHub Copilot" }
+  - title: "Scientific Python"
+    tools:
       - { name: "NumPy" }
       - { name: "SciPy" }
       - { name: "Pandas" }
-  - title: "Desktop & Automation"
+  - title: "Desktop & Testing"
     tools:
       - { name: "PySide6 (Qt)" }
-      - { name: "Arcade" }
-      - { name: "Pygame" }
+      - { name: "Arcade", icon: "/assets/icons/skills/arcade.svg", is_img: true }
       - { name: "pytest" }
-  - title: "Systems & Version Control"
+  - title: "Systems & Hardware"
     tools:
       - { name: "Ubuntu / Linux", icon: "/assets/icons/UbuntuCoF.svg", is_img: true }
       - { name: "Git" }
       - { name: "GitHub" }
       - { name: "CI/CD" }
       - { name: "Bash" }
-      - { name: "SSH" }
-  - title: "Hardware & Embedded"
-    tools:
+      - { name: "SSH", icon: "/assets/icons/skills/ssh.svg", is_img: true }
       - { name: "Raspberry Pi" }
       - { name: "OBD-II" }
       - { name: "CHDK" }

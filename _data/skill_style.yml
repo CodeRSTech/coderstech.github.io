@@ -14,6 +14,7 @@
 "Neural Networks": { symbol: cpu, color: "#a78bfa" }
 "DSA": { symbol: projects, color: "#f472b6" }
 "GitHub": { icon: github, color: "var(--color-text)" }
+"GitHub Copilot": { icon: copilot, color: "#8957e5" }
 "Git": { icon: git, color: "#F05032" }
 "CI/CD": { icon: githubactions, color: "#2088FF" }
 "SQL": { icon: sqlite, color: "#0F80CC" }
@@ -28,14 +29,12 @@
 "apt": { icon: debian, color: "#D70A53" }
 "SSH": { symbol: terminal, color: "#2dd4bf" }
 "Raspberry Pi": { icon: raspberrypi, color: "#C51A4A" }
-"OBD-II": { symbol: cpu, color: "#e879f9" }
-"CHDK": { symbol: code, color: "#facc15" }
+"OBD-II": { symbol: car, color: "#e879f9" }
+"CHDK": { symbol: camera, color: "#facc15" }
 "Teardowns & Logs": { symbol: tools, color: "#f87171" }
 "Ultralytics": { symbol: cpu, color: "#4f6bff" }
 "SciPy": { icon: scipy, color: "#8CAAE6" }
 "Pandas": { icon: pandas, color: "#E70488" }
 "Arcade": { icon: arcade, color: "#22c55e" }
-"Pygame": { symbol: code, color: "#4CAF50" }
 "pytest": { symbol: tools, color: "#0A9EDC" }
-"SSH": { icon: ssh, color: "#2dd4bf" }
 "Ubuntu / Linux": { color: "#E95420" }
