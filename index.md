@@ -11,4 +11,3 @@ stylesheets:
 {% include skill_mat.html %}
 {% include featured_work.html %}
 {% include ext_profiles.html %}
-{% include site_router.html %}
