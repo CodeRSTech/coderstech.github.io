@@ -2,6 +2,7 @@
   "name": "coderstech-website",
   "private": true,
   "scripts": {
+    "test:analytics": "node tests/analytics.cjs",
     "test:resume": "node tests/resume.cjs",
     "vendor:resume": "node scripts/vendor-resume.cjs"
   },

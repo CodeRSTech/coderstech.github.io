@@ -16,14 +16,14 @@
       <ul class="navbar-nav">
         {% for link in site.data.navigation.links %}
         <li class="nav-item">
-          <a class="nav-link" href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a class="nav-link" href="{{ link.url | relative_url }}"{% if link.url == '/AI-Pong/' %} data-analytics-event="click_nav_ai_pong"{% elsif link.url == '/Blurzy/' %} data-analytics-event="click_nav_blurzy"{% endif %}{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
         </li>
         {% endfor %}
       </ul>
     </div>
     {% assign cv = site.data.navigation.resume_download %}
     {% if cv %}
-    <a class="nav-cta" href="{{ cv.url | relative_url }}" download><span>{{ cv.title }}</span>{% include icon.html name="cloud-download" %}</a>
+    <a class="nav-cta" href="{{ cv.url | relative_url }}" download data-analytics-event="click_nav_resume"><span>{{ cv.title }}</span>{% include icon.html name="cloud-download" %}</a>
     {% endif %}
   </div>
 </nav>

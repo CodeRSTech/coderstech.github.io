@@ -1,5 +1,13 @@
 # https://www.rishbhsharma.in
 
+## Analytics
+
+In production, Umami records one `view_home_*` event when each home section first enters the viewport, including sections visible on arrival. These events reset on a new page load; scrolling back does not send them again. Section names come from their `aria-labelledby` or `aria-label`. The number of section events is limited to the number of home sections per page load.
+
+Selected links send `click_nav_resume`, `click_nav_ai_pong`, `click_nav_blurzy`, `click_section_ai_pong`, `click_section_blurzy`, or `click_profile_<platform>` (hackerearth, hackerrank, linkedin, github). All title, Docs, Live site, and Source code links on the two featured cards share their project's section event. Profile events match the exact configured profile destination throughout the site, not project repository links. Click events are sent on each click. There is no queue or retry if Umami is blocked or unavailable. Each event is a separate Umami event and contributes to the account's usage; the script does not add other custom events.
+
+To test without sending real events, install the development dependencies, build with `JEKYLL_ENV=production jekyll build`, and run `npm run test:analytics`. In Windows PowerShell, set the build environment with `$env:JEKYLL_ENV='production'` before running `jekyll build`. Set `BROWSER_PATH` for a Chromium-compatible browser other than the default Windows Edge, `ANALYTICS_SITE` for a different build directory, and `ANALYTICS_BASE_PATH` when testing a build with a nonempty base URL. The test mocks Umami and blocks external requests.
+
 ## Resume
 
 Open `/resume/` to choose standard or ATS wording, one of ten themes, a layout, font, text size, spacing, and optional community, hobbies, and language sections. Page fitting controls allow adjustment of margins, sidebar width, line spacing, and section spacing. A spacing preset loads values that can be adjusted further. Your selections are saved in browser storage when available. Download PDF generates an A4 document locally in the browser with selectable text and links; no print dialog or server is required. JavaScript must be enabled. The preview also supports the browser's print command.

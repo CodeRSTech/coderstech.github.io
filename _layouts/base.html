@@ -56,6 +56,7 @@
   {% endif %}
     {% if jekyll.environment == 'production' %}
     <script defer src="https://cloud.umami.is/script.js" data-website-id="2dcc6461-d83e-42d2-a8e7-4b8626c94622"></script>
+    <script defer src="{{ '/assets/js/analytics.js' | relative_url }}"{% for platform in site.data.profiles.platforms %}{% if platform.id == 'hackerearth' or platform.id == 'hackerrank' %} data-profile-{{ platform.id }}="{{ platform.url | escape }}"{% endif %}{% endfor %}{% for social in site.data.profiles.socials %}{% if social.icon == 'linkedin' or social.icon == 'github' %} data-profile-{{ social.icon }}="{{ social.url | escape }}"{% endif %}{% endfor %}></script>
     {% endif %}
 </head>
 <body{% if page.resume_page %} class="resume-document{% if page.resume_theme == 'light' %} resume-light-document{% endif %}{% if page.resume_large %} resume-large-document{% endif %}"{% else %} class="site-themed{% if page.homepage %} site-home-page{% endif %}"{% endif %}>

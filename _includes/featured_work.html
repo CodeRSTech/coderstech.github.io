@@ -7,7 +7,7 @@
   </div>
   <div class="project-grid">
     {% for sector in site.data.featured.sectors %}
-    <article class="project-card">
+    <article class="project-card"{% if sector.url == '/AI-Pong/' %} data-analytics-event="click_section_ai_pong"{% elsif sector.url == '/Blurzy/' %} data-analytics-event="click_section_blurzy"{% endif %}>
       <div class="project-media">
         {% if sector.video_mp4 and sector.video_webm %}
         <video autoplay loop muted playsinline preload="none" poster="{{ sector.image | relative_url }}" aria-label="{{ sector.image_alt }}">
