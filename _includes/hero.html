@@ -8,16 +8,6 @@
       <h1 class="home-glow-title">{{ site.data.hero.display_name | default: site.data.hero.name }}</h1>
       <p class="home-role">{{ site.data.hero.tagline }}</p>
       <p class="home-summary">{{ site.data.hero.summary }}</p>
-      <div class="home-actions">
-        <a href="{{ '/resume/' | relative_url }}">Resume</a>
-        {% for button in site.data.hero.buttons %}
-          {% assign button_url = button.url %}
-          {% unless button.url contains '://' or button.url contains 'mailto:' or button.url contains '#' %}
-            {% assign button_url = button.url | relative_url %}
-          {% endunless %}
-          <a href="{{ button_url }}"{% if button.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ button.text }}</a>
-        {% endfor %}
-      </div>
       <ul class="home-socials" aria-label="Social links">
         {% for social in site.data.profiles.socials %}
         <li><a href="{{ social.url }}" aria-label="{{ social.name }}"{% unless social.url contains 'mailto:' %} target="_blank" rel="noopener noreferrer"{% endunless %}>{% include icon.html name=social.icon %}</a></li>
