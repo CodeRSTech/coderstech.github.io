@@ -1,4 +1,4 @@
-# Presentation for homepage skill pills, keyed by skill name in matrix.yml.
+# Presentation for homepage skill pills, keyed by skill name in skills.yml.
 # icon: file in assets/icons/skills/ (Simple Icons, CC0); symbol: fallback glyph from _includes/icon.html.
 "Python": { icon: python, color: "#3776AB" }
 "C++": { icon: cplusplus, color: "#3b8fd9" }
