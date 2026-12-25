@@ -1,5 +1,11 @@
 # https://www.rishbhsharma.in
 
+## Contact
+
+The homepage contact form submits to Web3Forms. With JavaScript enabled, it shows submission feedback without leaving the page; otherwise, the browser submits directly to Web3Forms. The access key in `_includes/contact.html` is public in the generated site and identifies the receiving form.
+
+To test without sending messages, run `jekyll build` followed by `npm run test:contact`. The browser test intercepts all submissions. Set `BROWSER_PATH` for a Chromium-compatible browser other than the default Windows Edge, `CONTACT_SITE` for a different build directory, and `CONTACT_BASE_PATH` for a build with a nonempty base URL.
+
 ## Analytics
 
 In production, Umami records one `view_home_*` event when each home section first enters the viewport, including sections visible on arrival. These events reset on a new page load; scrolling back does not send them again. Section names come from their `aria-labelledby` or `aria-label`. The number of section events is limited to the number of home sections per page load.

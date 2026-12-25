@@ -11,3 +11,5 @@ stylesheets:
 {% include skill_mat.html %}
 {% include featured_work.html %}
 {% include ext_profiles.html %}
+{% include contact.html %}
+<script defer src="{{ '/assets/js/contact.js' | relative_url }}"></script>
