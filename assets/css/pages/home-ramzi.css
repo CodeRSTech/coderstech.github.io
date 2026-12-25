@@ -414,6 +414,84 @@ html[data-theme="light"] .site-home-page .logo-on-dark {
   letter-spacing: -0.045em;
 }
 
+.contact-intro {
+  margin: 10px 0 0;
+}
+
+.contact-form {
+  width: min(100%, 680px);
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--home-shadow);
+}
+
+.contact-fields {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-fields label {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-fields input,
+.contact-fields textarea {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.contact-fields textarea {
+  resize: vertical;
+}
+
+.contact-fields button {
+  justify-self: start;
+  min-height: 42px;
+  padding: 9px 20px;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-canvas);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-fields button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.contact-fields:disabled button {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.contact-status {
+  margin: 12px 0 0;
+  color: var(--color-text);
+}
+
+.contact-status:empty {
+  display: none;
+}
+
 .site-home-page .project-card,
 .site-home-page .router-card {
   border-color: var(--color-border);
