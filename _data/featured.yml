@@ -1,6 +1,6 @@
 sectors:
   - title: "AI-Pong"
-    description: "A genetic algorithm evolves neural networks to play Pong, with parallel batched PyTorch inference and a live network visualization."
+    description: "A genetic algorithm evolves AI players (neural networks) to play Pong, with parallel batched PyTorch inference and a live network visualization."
     url: "/AI-Pong/"
     docs_url: "/AI-Pong/"
     live_url: "/AI-Pong/"
