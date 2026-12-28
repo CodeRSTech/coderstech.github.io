@@ -29,5 +29,5 @@ groups:
       - { name: "Bash" }
       - { name: "SSH", icon: "/assets/icons/skills/ssh.svg", is_img: true }
       - { name: "Raspberry Pi" }
-      - { name: "OBD-II" }
-      - { name: "CHDK" }
+#      - { name: "OBD-II" }
+#      - { name: "CHDK" }
