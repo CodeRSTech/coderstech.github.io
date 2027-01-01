@@ -97,7 +97,7 @@ standard:
     - title: "1 Year"
       level: "Exploratory"
       description: "Solving problems on competitive coding platforms."
-    - title: "2 Years"
+    - title: "1 Year, 7 Months"
       level: "Beginner"
       description: "Tailored freelance work for global clients including, but not limited to, developing parts of chess AI using Polyglot in C++, writing pyautogui automation scripts, and setting up Linux servers over SSH."
     - title: "4 Years"
@@ -129,10 +129,10 @@ standard:
     institution: "Himachal Pradesh Technical University, Hamirpur"
     result: "2022 · 60.42%"
 ats:
-  intro: "Software Developer & Competitive Programmer (Top 1% in Algorithms on HackerEarth) with 2+ years of freelance software development and 4+ years building open-source Python and C++ systems. Experienced in designing algorithmic solutions, optimizing runtime performance, and delivering production-ready code for global clients."
+  intro: "Software Developer & Competitive Programmer (Top 1% in Algorithms on HackerEarth) with ~2 years of freelance software development and 4+ years building open-source Python and C++ systems. Experienced in designing algorithmic solutions, optimizing runtime performance, and delivering production-ready code for global clients."
   experience:
     - title: "Freelance Software Developer | Remote (Global Clients)"
-      duration: "2 Years"
+      duration: "1 Year, 7 Months"
       bullets:
         - "Engineered and optimized custom C++ modules for a chess AI engine leveraging Polyglot opening books and search optimizations."
         - "Developed automated testing and GUI workflow scripts in Python (PyAutoGUI), reducing manual execution overhead for client pipelines."
